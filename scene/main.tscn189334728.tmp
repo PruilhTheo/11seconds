@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://cc08theobfc7t"]
+
+[ext_resource type="Texture2D" uid="uid://6xtacl4probb" path="res://art/Grid-Square-PNG-Free-Download.png" id="1_v0l8b"]
+[ext_resource type="PackedScene" uid="uid://bgvm0euxvmvlc" path="res://scene/player.tscn" id="2_v0l8b"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(2861, 20)
+
+[node name="main" type="Node2D" unique_id=1342168285]
+
+[node name="grille" type="Sprite2D" parent="." unique_id=1995077594]
+position = Vector2(435, -376.5)
+scale = Vector2(4.4799995, 4.555)
+texture = ExtResource("1_v0l8b")
+
+[node name="stage" type="StaticBody2D" parent="." unique_id=620130931]
+position = Vector2(216, 448)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="stage" unique_id=1106487880]
+position = Vector2(294.5, 0)
+shape = SubResource("RectangleShape2D_g4v7s")
+
+[node name="ColorRect" type="ColorRect" parent="stage" unique_id=1295598012]
+offset_left = -1143.0
+offset_top = -12.0
+offset_right = -1052.8828
+offset_bottom = 28.0
+scale = Vector2(31.814152, 3.0119276)
+color = Color(0.18000486, 0.18000486, 0.18000486, 1)
+
+[node name="Player" parent="." unique_id=95631268 instance=ExtResource("2_v0l8b")]
+position = Vector2(-88, -53)

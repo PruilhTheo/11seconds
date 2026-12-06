@@ -1,0 +1,15 @@
+78098b89c88a74ebe8c20117b8754620
+::res://::1796546350
+export_presets.cfg::TextFile::-1::1796546252::0::1::::<><><>0<>0<><>::
+icon.svg::CompressedTexture2D::6318693868621721754::1796546252::1796546252::1::::<><><>0<>0<>3bd428fbf9a5af415de804b05d15799e<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
+::res://art/::1796546253
+Grid-Square-PNG-Free-Download.png::CompressedTexture2D::2224488587362847155::1796546253::1796546253::1::::<><><>0<>0<>aa89dd8e0be610d893052e0efc02fcdf<>res://.godot/imported/Grid-Square-PNG-Free-Download.png-ec08e79b886527855e3bb7d3ea131c42.ctex::
+::res://drop/::1796546253
+::res://exports/::1796546253
+::res://scene/::1796546284
+main.tscn::PackedScene::4966866463839548499::1796546284::0::1::::<><><>0<>0<><>::uid://6xtacl4probb::::res://art/Grid-Square-PNG-Free-Download.png<>uid://dhhj5j0mkfwih::::res://script/main.gd
+menu.tscn::PackedScene::3992539080196031571::1796546260::0::1::::<><><>0<>0<><>::uid://tyh3jfyrkcce::::res://script/menu.gd
+player.tscn::PackedScene::2851679169180433628::1796546353::0::1::::<><><>0<>0<><>::uid://b8nblrhb48iv2::::res://script/player.gd<>uid://cwa272mhcimfa::::res://icon.svg<>uid://3e60bg3igek0::::res://scene/camera_2d.gd
+::res://script/::1796546339
+player.gd::GDScript::4729570699072746685::1796546254::0::1::::<>CharacterBody2D<><>0<>0<><>::
+camera_2d.gd::GDScript::1975472067579828653::1796546254::0::1::::<>Camera2D<><>0<>0<><>::
