@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dk1kby5r55svv"]
+
+[ext_resource type="Texture2D" uid="uid://cwa272mhcimfa" path="res://icon.svg" id="1_snucy"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4v7s"]
+radius = 28.0
+height = 76.0
+
+[node name="CharacterBody2D" type="CharacterBody2D" unique_id=1567444799 groups=["enemie"]]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1565549009]
+modulate = Color(1, 0, 1, 1)
+position = Vector2(1.1920929e-06, -0.5000005)
+scale = Vector2(0.43749997, 0.60156256)
+texture = ExtResource("1_snucy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1384560295]
+shape = SubResource("CapsuleShape2D_g4v7s")

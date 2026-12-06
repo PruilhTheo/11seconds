@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b8nblrhb48iv2" path="res://script/player.gd" id="1_hjaqi"]
 [ext_resource type="Texture2D" uid="uid://cwa272mhcimfa" path="res://icon.svg" id="1_xo3ru"]
+[ext_resource type="PackedScene" uid="uid://dj8lo7t1sxolg" path="res://scene/bullet_player.tscn" id="2_ct4mp"]
 [ext_resource type="Script" uid="uid://3e60bg3igek0" path="res://script/camera_2d.gd" id="3_fvtld"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4v7s"]
@@ -13,6 +14,7 @@ size = Vector2(71, 106)
 
 [node name="Player" type="CharacterBody2D" unique_id=95631268]
 script = ExtResource("1_hjaqi")
+bullet_scene = ExtResource("2_ct4mp")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1956914114]
 position = Vector2(0.50000095, 0.5)
@@ -46,3 +48,5 @@ visible = false
 position = Vector2(78, 0)
 scale = Vector2(0.515625, 0.8046875)
 texture = ExtResource("1_xo3ru")
+
+[connection signal="body_entered" from="Attack" to="." method="_on_attack_body_entered"]

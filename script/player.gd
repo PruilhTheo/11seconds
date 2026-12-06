@@ -16,25 +16,29 @@ const DASH_DECEL = 2500.0
 const DASH_RECHARGE_TIME = 3.0
 var peutDash = true
 
-# ---------- Attaque ----------
-const ATTACK_ACTIVE = 0.15
-const ATTACK_COOLDOWN = 0.3 
-
 var dash_recharge = 0.0
 var dash_timer = 0.0
 var dash_direction = Vector2.ZERO
 
+# ---------- Attaque ----------
+const ATTACK_ACTIVE = 0.15
+const ATTACK_COOLDOWN = 0.3 
+
 var attack_timer = 0.0
 var attack_cooldown = 0.0
 
+# ---------- Tir ----------
+@export var bullet_scene: PackedScene
+const TIR_COOLDOWN = 0.1
+const MAX_BULLETS = 6
+
+var tir_cooldown = 0.0
+var bullets = MAX_BULLETS
+
 # ---------- Rewind ----------
-var replay_duration: float = 3.0
+var replay_duration: float = 11.0
 var rewinding: bool = false
-var rewind_values = {
-	"position": [],
-	"rotation": [],
-	"velocity": [],
-}
+var history: Array = []
 
 @onready var attack_area = $Attack
 @onready var attack_shape = $Attack/CollisionShape2D
@@ -44,23 +48,20 @@ var rewind_values = {
 func _ready():
 	attack_shape.disabled = true
 	attack_slash.visible = false
+	if not attack_area.body_entered.is_connected(_on_attack_body_entered):
+		attack_area.body_entered.connect(_on_attack_body_entered)
 
 
 func _physics_process(delta):
 	# Les données pour remonté le temp
-	if not rewinding:
-		if replay_duration * Engine.physics_ticks_per_second == rewind_values["position"].size():
-			for key in rewind_values.keys():
-				rewind_values[key].pop_front()
-				
-		rewind_values["position"].append(global_position)
-		rewind_values["rotation"].append($Attack.rotation)
-		rewind_values["velocity"].append(velocity)
-		
-	else :
+	if Input.is_action_just_pressed("rewind") and not rewinding and not history.is_empty():
+		rewind()
+
+	if rewinding:
 		compute_rewind(delta)
-		
-	if rewinding: return
+		return
+
+	record_state()
 	
 	# Recharger le dash
 	if is_on_floor():
@@ -110,8 +111,10 @@ func get_gravity_value() -> float:
 
 func update_attack(delta):
 	attack_cooldown = max(attack_cooldown - delta, 0.0)
+	tir_cooldown = max(tir_cooldown - delta, 0.0)
 
 	if attack_timer > 0:
+		# Corps a corps
 		attack_timer -= delta
 		if attack_timer <= 0:
 			attack_shape.set_deferred("disabled", true)
@@ -119,29 +122,83 @@ func update_attack(delta):
 	else:
 		# L'arme suit la souris tant qu'on n'attaque pas
 		attack_area.look_at(get_global_mouse_position())
-		if Input.is_action_just_pressed("m1") and attack_cooldown <= 0:
-			attack_timer = ATTACK_ACTIVE
-			attack_cooldown = ATTACK_COOLDOWN
-			attack_shape.set_deferred("disabled", false)
-			attack_slash.visible = true
-			
+
+		if Input.is_action_just_pressed("m1"):
+			if bullets > 0:
+				if tir_cooldown <= 0:
+					shoot()
+			elif attack_cooldown <= 0:
+				start_melee()
+
+# Tirer
+func shoot():
+	var bullet = bullet_scene.instantiate()
+	get_parent().add_child(bullet)
+	bullet.global_position = $Attack/fleche.global_position
+	bullet.rotation = attack_area.global_rotation
+	bullet.direction = Vector2.RIGHT.rotated(attack_area.global_rotation)
+	bullet.shooter = self
+	bullet.max_history = max_history()
+	bullets -= 1
+	tir_cooldown = TIR_COOLDOWN
+
+# Taper
+func start_melee():
+	attack_timer = ATTACK_ACTIVE
+	attack_cooldown = ATTACK_COOLDOWN
+	attack_shape.set_deferred("disabled", false)
+	attack_slash.visible = true
+
+# Recharge
+func _on_attack_body_entered(body):
+	if body.is_in_group("enemie"):
+		bullets = MAX_BULLETS
+
+
+# Nombre de frames gardées pour le rewind
+func max_history() -> int:
+	return int(replay_duration * Engine.physics_ticks_per_second)
+
+# Enregistre l'état du joueur à chaque frame
+func record_state():
+	if history.size() >= max_history():
+		history.pop_front()
+	history.append({
+		"pos": global_position,
+		"aim": $Attack.rotation,
+		"vel": velocity,
+		"bullets": bullets,
+		"slash": attack_slash.visible,
+		"attack_timer": attack_timer,
+		"attack_cooldown": attack_cooldown,
+		"tir_cooldown": tir_cooldown,
+		"dash_timer": dash_timer,
+		"peut_dash": peutDash,
+	})
+
 # Remonte dans le temp
 func compute_rewind(delta: float) -> void:
-	var pos = rewind_values["position"].pop_back()
-	var rot = rewind_values["rotation"].pop_back()
+	var s = history.pop_back()
+	global_position = s.pos
+	$Attack.rotation = s.aim
+	attack_slash.visible = s.slash
+	bullets = s.bullets
 	
-	if rewind_values["position"].is_empty():
+	if history.is_empty():
+		velocity = s.vel
+		attack_timer = s.attack_timer
+		attack_cooldown = s.attack_cooldown
+		tir_cooldown = s.tir_cooldown
+		dash_timer = s.dash_timer
+		peutDash = s.peut_dash
+		attack_shape.set_deferred("disabled", attack_timer <= 0)
 		$CollisionShape2D.set_deferred("disabled", false)
 		rewinding = false
-		global_position = pos
-		$Attack.rotation = rot
-		velocity = rewind_values["velocity"][0]
-		return
-	
-	$Attack.rotation = rot
-	global_position = pos
+		get_tree().call_group("bullets", "set_rewinding", false)
 	
 # Applique le remonte dans le temp
 func rewind() -> void:
 	rewinding = true
 	$CollisionShape2D.set_deferred("disabled", true)
+	attack_shape.set_deferred("disabled", true)
+	get_tree().call_group("bullets", "set_rewinding", true)

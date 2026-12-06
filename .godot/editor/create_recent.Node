@@ -1,5 +1,6 @@
 Sprite2D
 CollisionShape2D
+CharacterBody2D
 Area2D
 Node2D
 Label
@@ -11,4 +12,3 @@ LineEdit
 ColorRect
 StaticBody2D
 Camera2D
-CharacterBody2D
