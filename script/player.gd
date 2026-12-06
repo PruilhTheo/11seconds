@@ -27,6 +27,15 @@ var dash_direction = Vector2.ZERO
 var attack_timer = 0.0
 var attack_cooldown = 0.0
 
+# ---------- Rewind ----------
+var replay_duration: float = 3.0
+var rewinding: bool = false
+var rewind_values = {
+	"position": [],
+	"rotation": [],
+	"velocity": [],
+}
+
 @onready var attack_area = $Attack
 @onready var attack_shape = $Attack/CollisionShape2D
 @onready var attack_slash = $Attack/slash
@@ -38,18 +47,32 @@ func _ready():
 
 
 func _physics_process(delta):
+	# Les données pour remonté le temp
+	if not rewinding:
+		if replay_duration * Engine.physics_ticks_per_second == rewind_values["position"].size():
+			for key in rewind_values.keys():
+				rewind_values[key].pop_front()
+				
+		rewind_values["position"].append(global_position)
+		rewind_values["rotation"].append($Attack.rotation)
+		rewind_values["velocity"].append(velocity)
+		
+	else :
+		compute_rewind(delta)
+		
+	if rewinding: return
+	
 	# Recharger le dash
 	if is_on_floor():
 		peutDash = true
 	
-
 	# Dash en cours
 	if dash_timer > 0:
 		dash_timer -= delta
 		velocity = dash_direction * DASH_SPEED
 	else:
 		# Lancer un dash
-		if Input.is_action_just_pressed("dash") and peutDash == true:
+		if Input.is_action_just_pressed("dash") and peutDash == true and is_on_floor() == false:
 			peutDash = false
 			dash_timer = DASH_DURATION
 			dash_direction = (get_global_mouse_position() - global_position).normalized()
@@ -74,6 +97,7 @@ func _physics_process(delta):
 
 	update_attack(delta)
 	move_and_slide()
+	
 
 # Retourne la bonne gravité
 func get_gravity_value() -> float:
@@ -100,3 +124,24 @@ func update_attack(delta):
 			attack_cooldown = ATTACK_COOLDOWN
 			attack_shape.set_deferred("disabled", false)
 			attack_slash.visible = true
+			
+# Remonte dans le temp
+func compute_rewind(delta: float) -> void:
+	var pos = rewind_values["position"].pop_back()
+	var rot = rewind_values["rotation"].pop_back()
+	
+	if rewind_values["position"].is_empty():
+		$CollisionShape2D.set_deferred("disabled", false)
+		rewinding = false
+		global_position = pos
+		$Attack.rotation = rot
+		velocity = rewind_values["velocity"][0]
+		return
+	
+	$Attack.rotation = rot
+	global_position = pos
+	
+# Applique le remonte dans le temp
+func rewind() -> void:
+	rewinding = true
+	$CollisionShape2D.set_deferred("disabled", true)

@@ -1,12 +1,14 @@
 [gd_scene format=3 uid="uid://cc08theobfc7t"]
 
 [ext_resource type="Texture2D" uid="uid://6xtacl4probb" path="res://art/Grid-Square-PNG-Free-Download.png" id="1_v0l8b"]
+[ext_resource type="Script" uid="uid://cli14fywr6sco" path="res://scene/main.gd" id="1_wp4xf"]
 [ext_resource type="PackedScene" uid="uid://bgvm0euxvmvlc" path="res://scene/player.tscn" id="2_v0l8b"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(2861, 20)
 
 [node name="main" type="Node2D" unique_id=1342168285]
+script = ExtResource("1_wp4xf")
 
 [node name="grille" type="Sprite2D" parent="." unique_id=1995077594]
 position = Vector2(435, -376.5)
