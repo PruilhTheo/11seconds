@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bgvm0euxvmvlc"]
+
+[ext_resource type="Script" uid="uid://b8nblrhb48iv2" path="res://script/player.gd" id="1_hjaqi"]
+[ext_resource type="Texture2D" uid="uid://cwa272mhcimfa" path="res://icon.svg" id="1_xo3ru"]
+[ext_resource type="PackedScene" uid="uid://dj8lo7t1sxolg" path="res://scene/bullet_player.tscn" id="2_ct4mp"]
+[ext_resource type="Script" uid="uid://3e60bg3igek0" path="res://script/camera_2d.gd" id="3_fvtld"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4v7s"]
+radius = 25.0
+height = 82.0
+
+[node name="Player" type="CharacterBody2D" unique_id=95631268]
+script = ExtResource("1_hjaqi")
+bullet_scene = ExtResource("2_ct4mp")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1956914114]
+position = Vector2(0.50000095, 0.5)
+scale = Vector2(0.3984375, 0.6640625)
+texture = ExtResource("1_xo3ru")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2133715955]
+shape = SubResource("CapsuleShape2D_g4v7s")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1616815735 node_paths=PackedStringArray("target")]
+zoom = Vector2(0.8, 0.8)
+position_smoothing_enabled = true
+script = ExtResource("3_fvtld")
+target = NodePath("..")
+
+[node name="ancre" type="Node2D" parent="." unique_id=2133713866]
+
+[node name="gun" type="Sprite2D" parent="ancre" unique_id=1908867762]
+position = Vector2(64, 0)
+scale = Vector2(0.359375, 0.1328125)
+texture = ExtResource("1_xo3ru")

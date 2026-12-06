@@ -1,0 +1,44 @@
+[gd_scene format=3 uid="uid://dk1kby5r55svv"]
+
+[ext_resource type="Script" uid="uid://cyiha1j3ydmmv" path="res://script/sniper.gd" id="1_q3dxk"]
+[ext_resource type="Texture2D" uid="uid://cwa272mhcimfa" path="res://icon.svg" id="1_snucy"]
+[ext_resource type="Script" uid="uid://ccsg1lodcddwl" path="res://script/bullet_sniper.gd" id="2_xsqry"]
+
+[sub_resource type="PackedScene" id="PackedScene_srjqa"]
+_bundled = {
+"conn_count": 0,
+"conns": PackedInt32Array(),
+"editable_instances": [],
+"id_paths": [],
+"names": PackedStringArray("bullet_sniper", "script", "Node2D", "Sprite2D", "position", "rotation", "scale", "texture"),
+"node_count": 2,
+"node_ids": PackedInt32Array(1649575756, 128359592),
+"node_paths": [],
+"nodes": PackedInt32Array(-1, -1, 2, 0, -1, 1, 1, 0, 0, 0, 0, 3, 3, -1, 4, 4, 1, 5, 2, 6, 3, 7, 4, 0),
+"variants": [ExtResource("2_xsqry"), Vector2(-0.50000095, -0.9999981), 1.5707964, Vector2(0.3, 0.615), ExtResource("1_snucy")],
+"version": 3
+}
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4v7s"]
+radius = 28.0
+height = 76.0
+
+[node name="sniper" type="CharacterBody2D" unique_id=1567444799 groups=["enemie"]]
+script = ExtResource("1_q3dxk")
+bullet_scene = SubResource("PackedScene_srjqa")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1565549009]
+modulate = Color(1, 0, 1, 1)
+position = Vector2(1.1920929e-06, -0.5000005)
+scale = Vector2(0.43749997, 0.60156256)
+texture = ExtResource("1_snucy")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1384560295]
+shape = SubResource("CapsuleShape2D_g4v7s")
+
+[node name="ancre" type="Node2D" parent="." unique_id=387605416]
+
+[node name="sniper" type="Sprite2D" parent="ancre" unique_id=758985625]
+position = Vector2(96, 1)
+scale = Vector2(0.92578125, 0.140625)
+texture = ExtResource("1_snucy")

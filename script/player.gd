@@ -11,45 +11,30 @@ const FRICTION = 4000.0
 
 # ---------- Dash ----------
 const DASH_SPEED = 1500.0
-const DASH_DURATION = 0.15
+const DASH_DURATION = 0.10
 const DASH_DECEL = 2500.0
-const DASH_RECHARGE_TIME = 3.0
+const DASH_RECHARGE_TIME = 1.5
 var peutDash = true
 
 var dash_recharge = 0.0
 var dash_timer = 0.0
 var dash_direction = Vector2.ZERO
-
-# ---------- Attaque ----------
-const ATTACK_ACTIVE = 0.15
-const ATTACK_COOLDOWN = 0.3 
-
-var attack_timer = 0.0
-var attack_cooldown = 0.0
+var facing = 1
 
 # ---------- Tir ----------
 @export var bullet_scene: PackedScene
 const TIR_COOLDOWN = 0.1
 const MAX_BULLETS = 6
+const RELOAD_TIME = 1.5
 
 var tir_cooldown = 0.0
+var reload_timer = 0.0
 var bullets = MAX_BULLETS
 
 # ---------- Rewind ----------
 var replay_duration: float = 11.0
 var rewinding: bool = false
 var history: Array = []
-
-@onready var attack_area = $Attack
-@onready var attack_shape = $Attack/CollisionShape2D
-@onready var attack_slash = $Attack/slash
-
-
-func _ready():
-	attack_shape.disabled = true
-	attack_slash.visible = false
-	if not attack_area.body_entered.is_connected(_on_attack_body_entered):
-		attack_area.body_entered.connect(_on_attack_body_entered)
 
 
 func _physics_process(delta):
@@ -64,8 +49,16 @@ func _physics_process(delta):
 	record_state()
 	
 	# Recharger le dash
-	if is_on_floor():
-		peutDash = true
+	if not peutDash:
+		dash_recharge += delta
+		if dash_recharge >= DASH_RECHARGE_TIME:
+			dash_recharge = 0.0
+			peutDash = true
+
+	# Direction regardée (pour le dash)
+	var input_dir = Input.get_axis("gauche", "droite")
+	if input_dir != 0:
+		facing = sign(input_dir)
 	
 	# Dash en cours
 	if dash_timer > 0:
@@ -73,10 +66,10 @@ func _physics_process(delta):
 		velocity = dash_direction * DASH_SPEED
 	else:
 		# Lancer un dash
-		if Input.is_action_just_pressed("dash") and peutDash == true and is_on_floor() == false:
+		if Input.is_action_just_pressed("dash") and peutDash == true:
 			peutDash = false
 			dash_timer = DASH_DURATION
-			dash_direction = (get_global_mouse_position() - global_position).normalized()
+			dash_direction = Vector2(facing, 0)
 			velocity = dash_direction * DASH_SPEED
 		else:
 			# Gravité
@@ -110,49 +103,38 @@ func get_gravity_value() -> float:
 
 
 func update_attack(delta):
-	attack_cooldown = max(attack_cooldown - delta, 0.0)
 	tir_cooldown = max(tir_cooldown - delta, 0.0)
 
-	if attack_timer > 0:
-		# Corps a corps
-		attack_timer -= delta
-		if attack_timer <= 0:
-			attack_shape.set_deferred("disabled", true)
-			attack_slash.visible = false
-	else:
-		# L'arme suit la souris tant qu'on n'attaque pas
-		attack_area.look_at(get_global_mouse_position())
+	# L'arme suit la souris
+	$ancre.look_at(get_global_mouse_position())
 
-		if Input.is_action_just_pressed("m1"):
-			if bullets > 0:
-				if tir_cooldown <= 0:
-					shoot()
-			elif attack_cooldown <= 0:
-				start_melee()
+	# Rechargement en cours
+	if reload_timer > 0:
+		reload_timer -= delta
+		if reload_timer <= 0:
+			print("fin reload")
+			bullets = MAX_BULLETS
+		return
+
+	# Lancer un rechargement à la main
+	if Input.is_action_just_pressed("reload") and bullets < MAX_BULLETS:
+		reload_timer = RELOAD_TIME
+		print("reload")
+		return
+
+	if Input.is_action_just_pressed("m1") and bullets > 0 and tir_cooldown <= 0:
+		shoot()
 
 # Tirer
 func shoot():
 	var bullet = bullet_scene.instantiate()
 	get_parent().add_child(bullet)
-	bullet.global_position = $Attack/fleche.global_position
-	bullet.rotation = attack_area.global_rotation
-	bullet.direction = Vector2.RIGHT.rotated(attack_area.global_rotation)
+	bullet.global_position = $ancre/gun.global_position
+	bullet.rotation = $ancre.global_rotation
+	bullet.direction = Vector2.RIGHT.rotated($ancre.global_rotation)
 	bullet.shooter = self
 	bullet.max_history = max_history()
 	bullets -= 1
-	tir_cooldown = TIR_COOLDOWN
-
-# Taper
-func start_melee():
-	attack_timer = ATTACK_ACTIVE
-	attack_cooldown = ATTACK_COOLDOWN
-	attack_shape.set_deferred("disabled", false)
-	attack_slash.visible = true
-
-# Recharge
-func _on_attack_body_entered(body):
-	if body.is_in_group("enemie"):
-		bullets = MAX_BULLETS
 
 
 # Nombre de frames gardées pour le rewind
@@ -165,14 +147,13 @@ func record_state():
 		history.pop_front()
 	history.append({
 		"pos": global_position,
-		"aim": $Attack.rotation,
+		"aim": $ancre.rotation,
 		"vel": velocity,
 		"bullets": bullets,
-		"slash": attack_slash.visible,
-		"attack_timer": attack_timer,
-		"attack_cooldown": attack_cooldown,
+		"reload_timer": reload_timer,
 		"tir_cooldown": tir_cooldown,
 		"dash_timer": dash_timer,
+		"dash_recharge": dash_recharge,
 		"peut_dash": peutDash,
 	})
 
@@ -180,18 +161,16 @@ func record_state():
 func compute_rewind(delta: float) -> void:
 	var s = history.pop_back()
 	global_position = s.pos
-	$Attack.rotation = s.aim
-	attack_slash.visible = s.slash
+	$ancre.rotation = s.aim
 	bullets = s.bullets
 	
 	if history.is_empty():
 		velocity = s.vel
-		attack_timer = s.attack_timer
-		attack_cooldown = s.attack_cooldown
+		reload_timer = s.reload_timer
 		tir_cooldown = s.tir_cooldown
 		dash_timer = s.dash_timer
+		dash_recharge = s.dash_recharge
 		peutDash = s.peut_dash
-		attack_shape.set_deferred("disabled", attack_timer <= 0)
 		$CollisionShape2D.set_deferred("disabled", false)
 		rewinding = false
 		get_tree().call_group("bullets", "set_rewinding", false)
@@ -200,5 +179,4 @@ func compute_rewind(delta: float) -> void:
 func rewind() -> void:
 	rewinding = true
 	$CollisionShape2D.set_deferred("disabled", true)
-	attack_shape.set_deferred("disabled", true)
 	get_tree().call_group("bullets", "set_rewinding", true)

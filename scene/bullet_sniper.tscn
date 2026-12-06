@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://ccxc6wh2w50qs"]
+
+[ext_resource type="Script" uid="uid://ccsg1lodcddwl" path="res://script/bullet_sniper.gd" id="1_r1iq7"]
+[ext_resource type="Texture2D" uid="uid://cwa272mhcimfa" path="res://icon.svg" id="2_74c72"]
+
+[node name="bullet_sniper" type="Node2D" unique_id=1649575756]
+script = ExtResource("1_r1iq7")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=128359592]
+position = Vector2(-0.50000095, -0.9999981)
+rotation = 1.5707964
+scale = Vector2(0.3, 0.615)
+texture = ExtResource("2_74c72")

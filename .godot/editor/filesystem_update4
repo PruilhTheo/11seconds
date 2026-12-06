@@ -1,10 +1,4 @@
-res://scene/menu.tscn
-res://scene/player.tscn
-res://scene/main.tscn
-res://script/player.gd
-res://scene/main.gd
-res://scene/bullet_player.tscn
-res://scene/bullet_player.gd
-res://scene/character_body_2d.tscn
-res://scene/enemie.tscn
+res://scene/sniper.tscn
+res://script/sniper.gd
+res://script/bullet_sniper.gd
 res://script/bullet_player.gd

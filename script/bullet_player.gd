@@ -39,8 +39,8 @@ func _physics_process(delta):
 		if hit:
 			global_position = hit.position
 			var body = hit.collider
-			if body.is_in_group("enemie") and body.has_method("take_damage"):
-				body.take_damage(1)
+			if body.is_in_group("enemie"):
+				body.take_damage()
 			die()
 		else:
 			global_position = to

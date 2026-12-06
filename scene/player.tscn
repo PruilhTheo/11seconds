@@ -9,10 +9,7 @@
 radius = 25.0
 height = 82.0
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_fvtld"]
-size = Vector2(71, 106)
-
-[node name="Player" type="CharacterBody2D" unique_id=95631268]
+[node name="Player" type="CharacterBody2D" unique_id=95631268 groups=["player"]]
 script = ExtResource("1_hjaqi")
 bullet_scene = ExtResource("2_ct4mp")
 
@@ -30,23 +27,9 @@ position_smoothing_enabled = true
 script = ExtResource("3_fvtld")
 target = NodePath("..")
 
-[node name="Attack" type="Area2D" parent="." unique_id=731115368]
+[node name="ancre" type="Node2D" parent="." unique_id=2133713866]
 
-[node name="fleche" type="Sprite2D" parent="Attack" unique_id=1908867762]
+[node name="gun" type="Sprite2D" parent="ancre" unique_id=1908867762]
 position = Vector2(64, 0)
 scale = Vector2(0.359375, 0.1328125)
 texture = ExtResource("1_xo3ru")
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Attack" unique_id=660113910]
-position = Vector2(75.5, 0)
-shape = SubResource("RectangleShape2D_fvtld")
-disabled = true
-debug_color = Color(0.78431374, 0.007843138, 0, 0.14117648)
-
-[node name="slash" type="Sprite2D" parent="Attack" unique_id=822862295]
-visible = false
-position = Vector2(78, 0)
-scale = Vector2(0.515625, 0.8046875)
-texture = ExtResource("1_xo3ru")
-
-[connection signal="body_entered" from="Attack" to="." method="_on_attack_body_entered"]

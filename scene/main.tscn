@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://cc08theobfc7t"]
 
 [ext_resource type="Texture2D" uid="uid://6xtacl4probb" path="res://art/Grid-Square-PNG-Free-Download.png" id="1_v0l8b"]
-[ext_resource type="Script" uid="uid://cli14fywr6sco" path="res://main.gd" id="1_wp4xf"]
+[ext_resource type="Script" uid="uid://cli14fywr6sco" path="res://script/main.gd" id="1_wp4xf"]
 [ext_resource type="PackedScene" uid="uid://bgvm0euxvmvlc" path="res://scene/player.tscn" id="2_v0l8b"]
-[ext_resource type="PackedScene" uid="uid://dk1kby5r55svv" path="res://scene/enemie.tscn" id="4_brvut"]
+[ext_resource type="PackedScene" uid="uid://dk1kby5r55svv" path="res://scene/sniper.tscn" id="4_brvut"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(2861, 20)
@@ -34,5 +34,5 @@ color = Color(0.18000486, 0.18000486, 0.18000486, 1)
 [node name="Player" parent="." unique_id=95631268 instance=ExtResource("2_v0l8b")]
 position = Vector2(256, 106)
 
-[node name="CharacterBody2D" parent="." unique_id=1567444799 instance=ExtResource("4_brvut")]
-position = Vector2(801, 397)
+[node name="sniper" parent="." unique_id=1567444799 instance=ExtResource("4_brvut")]
+position = Vector2(911, 398)
