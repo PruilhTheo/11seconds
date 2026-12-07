@@ -3,6 +3,7 @@ extends CharacterBody2D
 var player: CharacterBody2D
 var afterShoot = false
 var alive = true
+var detect = false
 
 const AIM_TIME = 2.0
 const AFTER_SHOOT_TIME = 2.0
@@ -16,6 +17,10 @@ func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player")
 
 func _physics_process(delta: float) -> void:
+	
+	if not is_on_floor():
+		velocity += get_gravity() * delta
+		
 	# Les données pour remonté le temp
 	if player.rewinding:
 		compute_rewind()
@@ -25,12 +30,13 @@ func _physics_process(delta: float) -> void:
 
 	if not alive:
 		return
-
-	timer -= delta
+	
+	if detect == true:
+		timer -= delta
 
 	if not afterShoot:
 		$ancre.look_at(player.global_position)
-		if timer <= 0:
+		if timer <= 0 and detect == true:
 			shoot()
 			afterShoot = true
 			timer = AFTER_SHOOT_TIME
@@ -38,6 +44,8 @@ func _physics_process(delta: float) -> void:
 		if timer <= 0:
 			afterShoot = false
 			timer = AIM_TIME
+			
+	move_and_slide()
 
 # Tire snipe
 func shoot():
@@ -81,3 +89,16 @@ func compute_rewind() -> void:
 	timer = s.timer
 	afterShoot = s.after_shoot
 	set_alive(s.alive)
+
+
+func _on_detect_body_entered(body: Node2D) -> void:
+	if body == player:
+		detect = true
+		print("in")
+
+
+func _on_detect_body_exited(body: Node2D) -> void:
+	if body == player:
+		detect = false
+		timer = AIM_TIME
+		print("out")

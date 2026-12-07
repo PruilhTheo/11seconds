@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://co52oykwkhr1n"]
+
+[ext_resource type="Texture2D" uid="uid://cwa272mhcimfa" path="res://icon.svg" id="1_ei2p4"]
+[ext_resource type="Script" uid="uid://b7tmnanc0d8hi" path="res://script/gunner.gd" id="1_xeuf0"]
+[ext_resource type="PackedScene" uid="uid://c40d2jna5rbrw" path="res://scene/bullet_gunner.tscn" id="2_gxxnc"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_xeuf0"]
+radius = 28.0
+height = 76.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 830.0024
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_yf5fn"]
+radius = 319.0141
+
+[node name="gunner" type="CharacterBody2D" unique_id=797428297 groups=["enemie"]]
+script = ExtResource("1_xeuf0")
+bullet_scene = ExtResource("2_gxxnc")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1441817673]
+modulate = Color(0.9254902, 1, 0.07058824, 1)
+position = Vector2(1.1920929e-06, -0.5000005)
+scale = Vector2(0.43749997, 0.60156256)
+texture = ExtResource("1_ei2p4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=983195713]
+shape = SubResource("CapsuleShape2D_xeuf0")
+
+[node name="ancre" type="Node2D" parent="." unique_id=676112554]
+
+[node name="sniper" type="Sprite2D" parent="ancre" unique_id=240506015]
+position = Vector2(36.99999, 1)
+scale = Vector2(0.38476563, 0.140625)
+texture = ExtResource("1_ei2p4")
+
+[node name="detect" type="Area2D" parent="." unique_id=1365528407]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="detect" unique_id=1821575788]
+shape = SubResource("CircleShape2D_g4v7s")
+debug_color = Color(0, 0.6, 0.69803923, 0.23137255)
+
+[node name="fear" type="Area2D" parent="." unique_id=364065917]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="fear" unique_id=1081946458]
+shape = SubResource("CircleShape2D_yf5fn")
+debug_color = Color(0, 0.6, 0.69803923, 0.19215687)
+
+[connection signal="body_entered" from="detect" to="." method="_on_detect_body_entered"]
+[connection signal="body_exited" from="detect" to="." method="_on_detect_body_exited"]
+[connection signal="body_entered" from="fear" to="." method="_on_fear_body_entered"]
+[connection signal="body_exited" from="fear" to="." method="_on_fear_body_exited"]

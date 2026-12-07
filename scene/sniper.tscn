@@ -23,6 +23,9 @@ _bundled = {
 radius = 28.0
 height = 76.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
+radius = 1055.002
+
 [node name="sniper" type="CharacterBody2D" unique_id=1567444799 groups=["enemie"]]
 script = ExtResource("1_q3dxk")
 bullet_scene = SubResource("PackedScene_srjqa")
@@ -42,3 +45,12 @@ shape = SubResource("CapsuleShape2D_g4v7s")
 position = Vector2(96, 1)
 scale = Vector2(0.92578125, 0.140625)
 texture = ExtResource("1_snucy")
+
+[node name="detect" type="Area2D" parent="." unique_id=2049406339]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="detect" unique_id=1215067353]
+shape = SubResource("CircleShape2D_g4v7s")
+debug_color = Color(0, 0.6, 0.69803923, 0.12941177)
+
+[connection signal="body_entered" from="detect" to="." method="_on_detect_body_entered"]
+[connection signal="body_exited" from="detect" to="." method="_on_detect_body_exited"]

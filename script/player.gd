@@ -3,7 +3,7 @@ extends CharacterBody2D
 # ---------- Mouvement ----------
 const SPEED = 500.0
 const JUMP_VELOCITY = -800.0
-const GRAVITY = 1000.0
+const GRAVITY = 1500.0
 const SHORT_HOP_GRAVITY = 4000.0
 const FALL_GRAVITY = 2500.0
 const ACCEL = 4000.0

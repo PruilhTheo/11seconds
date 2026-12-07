@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://dcw4q0ordrv7v"]
+
+[ext_resource type="Script" uid="uid://bhf41ycdduhjc" path="res://script/slasher.gd" id="1_mvhsq"]
+[ext_resource type="Texture2D" uid="uid://cwa272mhcimfa" path="res://icon.svg" id="1_xpk8b"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mvhsq"]
+radius = 28.0
+height = 76.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xpk8b"]
+radius = 830.0024
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_mvhsq"]
+radius = 89.822044
+
+[node name="slasher" type="CharacterBody2D" unique_id=1523544757 groups=["enemie"]]
+script = ExtResource("1_mvhsq")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1069047934]
+modulate = Color(0.15820678, 0.17440887, 0.17440887, 1)
+position = Vector2(1.1920929e-06, -0.5000005)
+scale = Vector2(0.43749997, 0.60156256)
+texture = ExtResource("1_xpk8b")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1577390819]
+shape = SubResource("CapsuleShape2D_mvhsq")
+
+[node name="ancre" type="Node2D" parent="." unique_id=1618408525]
+
+[node name="cut" type="Sprite2D" parent="ancre" unique_id=476007743]
+position = Vector2(36.99999, 1)
+rotation = 1.8901916
+scale = Vector2(0.38476563, 0.140625)
+texture = ExtResource("1_xpk8b")
+
+[node name="detect" type="Area2D" parent="." unique_id=54374565]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="detect" unique_id=2134546259]
+shape = SubResource("CircleShape2D_xpk8b")
+debug_color = Color(0, 0.6, 0.69803923, 0.23137255)
+
+[node name="attack" type="Area2D" parent="." unique_id=414468084]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="attack" unique_id=781435009]
+shape = SubResource("CircleShape2D_mvhsq")
+debug_color = Color(0, 0.6, 0.69803923, 0.19215687)
+
+[connection signal="body_entered" from="detect" to="." method="_on_detect_body_entered"]
+[connection signal="body_exited" from="detect" to="." method="_on_detect_body_exited"]
+[connection signal="body_entered" from="attack" to="." method="_on_attack_body_entered"]
+[connection signal="body_exited" from="attack" to="." method="_on_attack_body_exited"]
