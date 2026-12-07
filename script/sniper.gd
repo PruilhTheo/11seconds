@@ -16,7 +16,7 @@ func _ready() -> void:
 	player = get_tree().get_first_node_in_group("player")
 
 func _physics_process(delta: float) -> void:
-	# Les données pour remonté le temp (le joueur décide quand)
+	# Les données pour remonté le temp
 	if player.rewinding:
 		compute_rewind()
 		return
@@ -41,6 +41,7 @@ func _physics_process(delta: float) -> void:
 
 # Tire snipe
 func shoot():
+	await get_tree().create_timer(0.3).timeout
 	var bullet = bullet_scene.instantiate()
 	get_parent().add_child(bullet)
 	bullet.global_position = $ancre/sniper.global_position

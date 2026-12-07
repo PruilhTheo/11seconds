@@ -1,4 +1,3 @@
-res://scene/sniper.tscn
-res://script/sniper.gd
-res://script/bullet_sniper.gd
-res://script/bullet_player.gd
+res://scene/player.tscn
+res://script/main.gd
+res://script/player.gd

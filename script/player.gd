@@ -32,16 +32,18 @@ var reload_timer = 0.0
 var bullets = MAX_BULLETS
 
 # ---------- Rewind ----------
+const REWIND_TIME = 1.0
+const MAX_REWINDS = 11
+
+var rewinds_left = MAX_REWINDS
+var rewind_frames_left = 0
+
 var replay_duration: float = 11.0
 var rewinding: bool = false
 var history: Array = []
 
 
 func _physics_process(delta):
-	# Les données pour remonté le temp
-	if Input.is_action_just_pressed("rewind") and not rewinding and not history.is_empty():
-		rewind()
-
 	if rewinding:
 		compute_rewind(delta)
 		return
@@ -163,8 +165,9 @@ func compute_rewind(delta: float) -> void:
 	global_position = s.pos
 	$ancre.rotation = s.aim
 	bullets = s.bullets
+	rewind_frames_left -= 1
 	
-	if history.is_empty():
+	if history.is_empty() or rewind_frames_left <= 0:
 		velocity = s.vel
 		reload_timer = s.reload_timer
 		tir_cooldown = s.tir_cooldown
@@ -177,6 +180,11 @@ func compute_rewind(delta: float) -> void:
 	
 # Applique le remonte dans le temp
 func rewind() -> void:
-	rewinding = true
-	$CollisionShape2D.set_deferred("disabled", true)
-	get_tree().call_group("bullets", "set_rewinding", true)
+	if rewinds_left > 0:
+		rewinds_left -= 1
+		rewind_frames_left = int(REWIND_TIME * Engine.physics_ticks_per_second)
+		rewinding = true
+		$CollisionShape2D.set_deferred("disabled", true)
+		get_tree().call_group("bullets", "set_rewinding", true)
+	else :
+		print("mort")

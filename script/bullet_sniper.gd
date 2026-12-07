@@ -1,6 +1,6 @@
 extends Node2D
 
-const SPEED = 1600.0
+const SPEED = 2500.0
 const LIFETIME = 11.0
 
 var direction = Vector2.RIGHT
