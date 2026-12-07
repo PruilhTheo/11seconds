@@ -23,7 +23,7 @@ var facing = 1
 
 # ---------- Tir ----------
 @export var bullet_scene: PackedScene
-const TIR_COOLDOWN = 0.1
+const TIR_COOLDOWN = 0.2
 const MAX_BULLETS = 6
 const RELOAD_TIME = 1.5
 
@@ -73,6 +73,7 @@ func _physics_process(delta):
 			dash_timer = DASH_DURATION
 			dash_direction = Vector2(facing, 0)
 			velocity = dash_direction * DASH_SPEED
+			$mouv.play("dash")
 		else:
 			# Gravité
 			if not is_on_floor():
@@ -93,6 +94,7 @@ func _physics_process(delta):
 
 	update_attack(delta)
 	move_and_slide()
+	update_animation()
 	
 
 # Retourne la bonne gravité
@@ -121,6 +123,7 @@ func update_attack(delta):
 	# Lancer un rechargement à la main
 	if Input.is_action_just_pressed("reload") and bullets < MAX_BULLETS:
 		reload_timer = RELOAD_TIME
+		$reload.play("reload")
 		print("reload")
 		return
 
@@ -129,9 +132,11 @@ func update_attack(delta):
 
 # Tirer
 func shoot():
+	tir_cooldown = TIR_COOLDOWN
+	$reload.play("shoot")
 	var bullet = bullet_scene.instantiate()
 	get_parent().add_child(bullet)
-	bullet.global_position = $ancre/gun.global_position
+	bullet.global_position = $ancre/flip/gun/tip.global_position
 	bullet.rotation = $ancre.global_rotation
 	bullet.direction = Vector2.RIGHT.rotated($ancre.global_rotation)
 	bullet.shooter = self
@@ -157,6 +162,11 @@ func record_state():
 		"dash_timer": dash_timer,
 		"dash_recharge": dash_recharge,
 		"peut_dash": peutDash,
+		"anim": $mouv.current_animation,
+		"anim_pos": $mouv.current_animation_position,
+		"facing": facing,
+		"reload_anim": $reload.current_animation,
+		"reload_anim_pos": $reload.current_animation_position,
 	})
 
 # Remonte dans le temp
@@ -165,6 +175,25 @@ func compute_rewind(delta: float) -> void:
 	global_position = s.pos
 	$ancre.rotation = s.aim
 	bullets = s.bullets
+	
+	facing = s.facing
+	$Sprite2D.flip_h = facing < 0
+	$ancre/flip.scale.y = -1 if facing < 0 else 1
+
+	if s.anim != "":
+		if $mouv.current_animation != s.anim:
+			$mouv.play(s.anim)
+		$mouv.pause()
+		$mouv.seek(s.anim_pos, true)
+		
+	if s.reload_anim != "":
+		if $reload.current_animation != s.reload_anim:
+			$reload.play(s.reload_anim)
+		$reload.pause()
+		$reload.seek(s.reload_anim_pos, true)
+	else:
+		$reload.stop()
+		
 	rewind_frames_left -= 1
 	
 	if history.is_empty() or rewind_frames_left <= 0:
@@ -177,6 +206,9 @@ func compute_rewind(delta: float) -> void:
 		$CollisionShape2D.set_deferred("disabled", false)
 		rewinding = false
 		get_tree().call_group("bullets", "set_rewinding", false)
+		$mouv.play()
+		if $reload.current_animation != "":
+			$reload.play()
 	
 # Applique le remonte dans le temp
 func rewind() -> void:
@@ -188,3 +220,22 @@ func rewind() -> void:
 		get_tree().call_group("bullets", "set_rewinding", true)
 	else :
 		print("mort")
+
+
+func update_animation() -> void:
+	$Sprite2D.flip_h = facing < 0
+	$ancre/flip.scale.y = -1 if facing < 0 else 1
+	
+	# Le dash prio
+	if $mouv.current_animation == "dash" and $mouv.is_playing():
+		return
+
+	var anim := "idle"
+
+	if not is_on_floor():
+		anim = "fall"
+	elif absf(velocity.x) > 10.0:
+		anim = "walk"
+
+	if $mouv.current_animation != anim:
+		$mouv.play(anim)

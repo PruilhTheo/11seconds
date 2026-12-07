@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b31uswpobmeqv"
-path="res://.godot/imported/cboy.png-3c91bfa22f56ce50d76711acde7a0621.ctex"
+uid="uid://m7lh75bg4q1t"
+path="res://.godot/imported/guntemp-Sheet.png-8046fa34933d85e7b999026c4deed67d.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://art/cboy.png"
-dest_files=["res://.godot/imported/cboy.png-3c91bfa22f56ce50d76711acde7a0621.ctex"]
+source_file="res://art/guntemp-Sheet.png"
+dest_files=["res://.godot/imported/guntemp-Sheet.png-8046fa34933d85e7b999026c4deed67d.ctex"]
 
 [params]
 

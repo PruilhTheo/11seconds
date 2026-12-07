@@ -1,9 +1,10 @@
-CharacterBody2D
+Node2D
+AnimationPlayer
 Sprite2D
+CharacterBody2D
 CollisionShape2D
 StaticBody2D
 Area2D
-Node2D
 Label
 MultiplayerSynchronizer
 MultiplayerSpawner
@@ -11,4 +12,3 @@ Button
 VBoxContainer
 LineEdit
 ColorRect
-Camera2D

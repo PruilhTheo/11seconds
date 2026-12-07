@@ -3,23 +3,191 @@
 [ext_resource type="Script" uid="uid://b8nblrhb48iv2" path="res://script/player.gd" id="1_hjaqi"]
 [ext_resource type="PackedScene" uid="uid://dj8lo7t1sxolg" path="res://scene/bullet_player.tscn" id="2_ct4mp"]
 [ext_resource type="Script" uid="uid://3e60bg3igek0" path="res://script/camera_2d.gd" id="3_fvtld"]
-[ext_resource type="Texture2D" uid="uid://b31uswpobmeqv" path="res://art/cboy.png" id="3_s4jxa"]
-[ext_resource type="Texture2D" uid="uid://bxj6lj6pycqtq" path="res://art/guntemp.png" id="5_s4jxa"]
+[ext_resource type="Texture2D" uid="uid://bwupdeaqf4fb1" path="res://art/cboy-Sheet.png" id="3_s4jxa"]
+[ext_resource type="Texture2D" uid="uid://m7lh75bg4q1t" path="res://art/guntemp-Sheet.png" id="5_s4jxa"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4v7s"]
 radius = 18.0
 height = 82.0
 
+[sub_resource type="Animation" id="Animation_s4jxa"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ancre/flip/gun:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ancre/flip/gun:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_oh5ij"]
+resource_name = "reload"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ancre/flip/gun:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.3, 0.57965755, 1.2, 1.3333334, 1.5),
+"transitions": PackedFloat32Array(1, 2.3784134, 1.035265, 0.45062566, 1, 1),
+"update": 0,
+"values": [0.0, -0.6492625, 1.9425515, 18.57902988747964, 19.43424, 18.849556]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ancre/flip/gun:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.23425226, 0.46666667, 0.6666667, 1.2, 1.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [0, 0, 1, 2, 1, 0]
+}
+
+[sub_resource type="Animation" id="Animation_dk1vr"]
+resource_name = "shoot"
+length = 0.19999999999999998
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ancre/flip/gun:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.06666667, 0.2),
+"transitions": PackedFloat32Array(0.29730177, 0.39229205, 1),
+"update": 0,
+"values": [0.0, -1.0786135, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_hp4bs"]
+_data = {
+&"RESET": SubResource("Animation_s4jxa"),
+&"reload": SubResource("Animation_oh5ij"),
+&"shoot": SubResource("Animation_dk1vr")
+}
+
+[sub_resource type="Animation" id="Animation_hp4bs"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_g2vtq"]
+resource_name = "dash"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.2, 0.26666668, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
+"update": 1,
+"values": [6, 7, 8, 8, 7, 6]
+}
+
+[sub_resource type="Animation" id="Animation_2fvbb"]
+resource_name = "fall"
+length = 0.1
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [6]
+}
+
+[sub_resource type="Animation" id="Animation_ml7e8"]
+resource_name = "idle"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.43333334),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+
+[sub_resource type="Animation" id="Animation_ihjo1"]
+resource_name = "walk"
+length = 0.39999999999999997
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.23333333, 0.33333334),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 3, 4, 5]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_dk1vr"]
+_data = {
+&"RESET": SubResource("Animation_hp4bs"),
+&"dash": SubResource("Animation_g2vtq"),
+&"fall": SubResource("Animation_2fvbb"),
+&"idle": SubResource("Animation_ml7e8"),
+&"walk": SubResource("Animation_ihjo1")
+}
+
 [node name="Player" type="CharacterBody2D" unique_id=95631268 groups=["player"]]
 script = ExtResource("1_hjaqi")
 bullet_scene = ExtResource("2_ct4mp")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1956914114]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2066421594]
 texture_filter = 1
-position = Vector2(1, -2)
-scale = Vector2(0.08, 0.08)
+scale = Vector2(0.775, 0.775)
 texture = ExtResource("3_s4jxa")
-hframes = 5
+hframes = 9
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2133715955]
 position = Vector2(0, 6)
@@ -32,8 +200,20 @@ target = NodePath("..")
 
 [node name="ancre" type="Node2D" parent="." unique_id=2133713866]
 
-[node name="gun" type="Sprite2D" parent="ancre" unique_id=1908867762]
+[node name="flip" type="Node2D" parent="ancre" unique_id=197048619]
+
+[node name="gun" type="Sprite2D" parent="ancre/flip" unique_id=1908867762]
 texture_filter = 1
-position = Vector2(36, 4)
+position = Vector2(22, 2)
 scale = Vector2(0.08, 0.08)
 texture = ExtResource("5_s4jxa")
+hframes = 3
+
+[node name="tip" type="Node2D" parent="ancre/flip/gun" unique_id=2033371738]
+position = Vector2(450, -100)
+
+[node name="reload" type="AnimationPlayer" parent="." unique_id=414682798]
+libraries/ = SubResource("AnimationLibrary_hp4bs")
+
+[node name="mouv" type="AnimationPlayer" parent="." unique_id=603413554]
+libraries/ = SubResource("AnimationLibrary_dk1vr")

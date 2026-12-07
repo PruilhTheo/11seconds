@@ -1,15 +1,3 @@
 res://scene/player.tscn
-res://script/main.gd
 res://script/player.gd
-res://scene/gunner.tscn
-res://scene/sniper.tscn
-res://scene/gunner.gd
 res://scene/main.tscn
-res://script/gunner.gd
-res://script/bullet_player.gd
-res://script/sniper.gd
-res://scene/bullet_gunner.tscn
-res://scene/bullet_gunner.gd
-res://scene/slasher.tscn
-res://scene/slasher.gd
-res://script/slasher.gd
