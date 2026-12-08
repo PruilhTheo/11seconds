@@ -9,8 +9,10 @@ const FALL_GRAVITY = 2500.0
 const ACCEL = 4000.0
 const FRICTION = 4000.0
 
+@onready var coyoteTimer = $CoyoteTimer
+
 # ---------- Dash ----------
-const DASH_SPEED = 1500.0
+const DASH_SPEED = 1300.0
 const DASH_DURATION = 0.10
 const DASH_DECEL = 2500.0
 const DASH_RECHARGE_TIME = 1.5
@@ -80,8 +82,9 @@ func _physics_process(delta):
 				velocity.y += get_gravity_value() * delta
 
 			# Saut
-			if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+			if Input.is_action_just_pressed("ui_accept") and (is_on_floor() or not coyoteTimer.is_stopped()):
 				velocity.y = JUMP_VELOCITY
+				coyoteTimer.stop()
 
 			# Déplacement horizontal
 			var direction = Input.get_axis("gauche", "droite")
@@ -93,7 +96,10 @@ func _physics_process(delta):
 				velocity.x = move_toward(velocity.x, 0, FRICTION * delta)
 
 	update_attack(delta)
+	var etait_au_sol := is_on_floor()
 	move_and_slide()
+	if etait_au_sol and not is_on_floor() and velocity.y >= 0.0:
+		coyoteTimer.start()
 	update_animation()
 	
 
@@ -190,8 +196,7 @@ func compute_rewind(delta: float) -> void:
 	bullets = s.bullets
 	
 	facing = s.facing
-	$Sprite2D.flip_h = facing < 0
-	$ancre/flip.scale.y = -1 if facing < 0 else 1
+	update_flip()
 
 	if s.anim != "":
 		if $mouv.current_animation != s.anim:
@@ -236,8 +241,7 @@ func rewind() -> void:
 
 
 func update_animation() -> void:
-	$Sprite2D.flip_h = facing < 0
-	$ancre/flip.scale.y = -1 if facing < 0 else 1
+	update_flip()
 	
 	# Le dash prio
 	if $mouv.current_animation == "dash" and $mouv.is_playing():
@@ -252,3 +256,8 @@ func update_animation() -> void:
 
 	if $mouv.current_animation != anim:
 		$mouv.play(anim)
+
+func update_flip() -> void:
+	var vise_gauche := cos($ancre.rotation) < 0.0
+	$Sprite2D.flip_h = vise_gauche
+	$ancre/flip.scale.y = -1 if vise_gauche else 1

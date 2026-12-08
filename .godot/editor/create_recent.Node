@@ -1,3 +1,6 @@
+Timer
+ColorRect
+TileMapLayer
 CollisionShape2D
 Area2D
 Node2D
@@ -10,5 +13,3 @@ MultiplayerSynchronizer
 MultiplayerSpawner
 Button
 VBoxContainer
-LineEdit
-ColorRect

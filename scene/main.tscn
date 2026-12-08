@@ -1,83 +1,58 @@
-[gd_scene format=3 uid="uid://cc08theobfc7t"]
+[gd_scene format=4 uid="uid://cc08theobfc7t"]
 
-[ext_resource type="Texture2D" uid="uid://6xtacl4probb" path="res://art/Grid-Square-PNG-Free-Download.png" id="1_v0l8b"]
 [ext_resource type="Script" uid="uid://cli14fywr6sco" path="res://script/main.gd" id="1_wp4xf"]
 [ext_resource type="PackedScene" uid="uid://bgvm0euxvmvlc" path="res://scene/player.tscn" id="2_v0l8b"]
-[ext_resource type="Texture2D" uid="uid://cwa272mhcimfa" path="res://icon.svg" id="5_0ha60"]
-[ext_resource type="PackedScene" uid="uid://dcw4q0ordrv7v" path="res://scene/slasher.tscn" id="5_4j5ol"]
-[ext_resource type="PackedScene" uid="uid://co52oykwkhr1n" path="res://scene/gunner.tscn" id="6_p1hux"]
-[ext_resource type="PackedScene" uid="uid://dk1kby5r55svv" path="res://scene/sniper.tscn" id="7_of57s"]
+[ext_resource type="Texture2D" uid="uid://biya2c2luvdve" path="res://art/sheet.png" id="5_4j5ol"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
-size = Vector2(2861, 20)
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0ha60"]
+texture = ExtResource("5_4j5ol")
+texture_region_size = Vector2i(100, 100)
+0:0/0 = 0
+0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-50, -50, 50, -50, 50, 50, -50, 50)
+1:0/0 = 0
+1:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-50, -50, 50, -50, 50, 50, -50, 50)
+2:0/0 = 0
+2:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-50, -50, 50, -50, 50, 50, -50, 50)
+3:0/0 = 0
+3:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-50, -50, 50, -50, 50, 50, -50, 50)
+4:0/0 = 0
+4:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-50, -50, 50, -50, 50, 50, -50, 50)
+5:0/0 = 0
+5:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-50, -50, 50, -50, 50, 50, -50, 50)
+6:0/0 = 0
+7:0/0 = 0
+8:0/0 = 0
+9:0/0 = 0
+10:0/0 = 0
+11:0/0 = 0
+11:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-26.637531, -17.174198, 20.679138, -16.823706, 20.503891, 50, -26.46228, 50)
+12:0/0 = 0
+13:0/0 = 0
+13:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-50, -50, 50, -50, 50, 50, -50, 50)
+14:0/0 = 0
+14:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-50, -50, 50, -50, 50, 50, -50, 50)
+15:0/0 = 0
+16:0/0 = 0
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
-size = Vector2(124, 164)
+[sub_resource type="TileSet" id="TileSet_of57s"]
+tile_size = Vector2i(100, 100)
+physics_layer_0/collision_layer = 1
+sources/0 = SubResource("TileSetAtlasSource_0ha60")
 
 [node name="main" type="Node2D" unique_id=1342168285]
 script = ExtResource("1_wp4xf")
 
-[node name="grille" type="Sprite2D" parent="." unique_id=1995077594]
-position = Vector2(435, -376.5)
-scale = Vector2(4.4799995, 4.555)
-texture = ExtResource("1_v0l8b")
+[node name="ColorRect" type="ColorRect" parent="." unique_id=500289286]
+offset_left = -4061.0
+offset_top = -1935.0
+offset_right = 6610.0
+offset_bottom = 3804.0
+color = Color(0.8392157, 1, 0.9254902, 1)
 
-[node name="stage" type="StaticBody2D" parent="." unique_id=620130931]
-position = Vector2(216, 448)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="stage" unique_id=1106487880]
-position = Vector2(294.5, 0)
-shape = SubResource("RectangleShape2D_g4v7s")
-
-[node name="ColorRect" type="ColorRect" parent="stage" unique_id=1295598012]
-offset_left = -1143.0
-offset_top = -12.0
-offset_right = -1052.8828
-offset_bottom = 28.0
-scale = Vector2(31.814152, 3.0119276)
-color = Color(0.18000486, 0.18000486, 0.18000486, 1)
-
-[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1320662441]
-position = Vector2(633, 425)
-
-[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1615760552]
-position = Vector2(52, -72)
-shape = SubResource("RectangleShape2D_yf5fn")
-
-[node name="Sprite2D" type="Sprite2D" parent="StaticBody2D" unique_id=1077772586]
-position = Vector2(52, -72)
-scale = Vector2(1, 1.3199999)
-texture = ExtResource("5_0ha60")
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1726727565]
+texture_filter = 1
+tile_map_data = PackedByteArray("AAADAAQAAAAAAAAAAAACAAQAAAAAAAAAAAABAAQAAAAAAAAAAAAAAAQAAAAAAAAAAAD//wQAAAAAAAAAAAD+/wQAAAAEAAAAAAD+/wMAAAANAAAAAAD+/wIAAAABAAAAAAD9/wIAAAAAAAAAAAD8/wIAAAAAAAAAAAD7/wIAAAAAAAAAAAD6/wIAAAAAAAAAAAD5/wIAAAACAAAAAAD5/wMAAAADAAAAAAD4/wMAAAACAAAAAAD4/wQAAAADAAAAAAD3/wQAAAAAAAAAAAD5/wQAAAAFAAAAAAD6/wQAAAAFAAAAAAD7/wQAAAAFAAAAAAD6/wMAAAAFAAAAAAD8/wQAAAAFAAAAAAD8/wMAAAAFAAAAAAD9/wMAAAAFAAAAAAD9/wQAAAAFAAAAAAD7/wMAAAAFAAAAAAD8/wEAAAAGAAAAAAD4/wIAAAAHAAAAAAD+/wEAAAAKAAAAAAD6/wEAAAAKAAAAAAD//wMAAAAIAAAAAAADAAMAAAAIAAAAAAAAAAMAAAALAAAAAAAEAAQAAAAAAAAAAAAFAAQAAAAAAAAAAAAGAAQAAAAAAAAAAAAHAAQAAAAAAAAAAAAIAAQAAAAAAAAAAAAJAAQAAAAAAAAAAAAKAAQAAAAAAAAAAAALAAMAAAACAAAAAAALAAQAAAADAAAAAAAMAAMAAAAAAAAAAAANAAMAAAAAAAAAAAAOAAMAAAAAAAAAAAAPAAMAAAAAAAAAAAAQAAMAAAABAAAAAAAQAAQAAAANAAAAAAAQAAUAAAANAAAAAAAQAAYAAAANAAAAAAAQAAcAAAANAAAAAAAQAAgAAAANAAAAAAAQAAkAAAANAAAAAAD2/wQAAAACAAAAAAD2/wUAAAAOAAAAAAD2/wYAAAAOAAAAAAD2/wcAAAAOAAAAAAD2/wgAAAAOAAAAAAD2/wkAAAAOAAAAAAD3/wkAAAAFAAAAAAD3/wgAAAAFAAAAAAD3/wcAAAAFAAAAAAD3/wYAAAAFAAAAAAD3/wUAAAAFAAAAAAD4/wUAAAAFAAAAAAD5/wUAAAAFAAAAAAD6/wUAAAAFAAAAAAD7/wUAAAAFAAAAAAD8/wUAAAAFAAAAAAD9/wUAAAAFAAAAAAD+/wUAAAAFAAAAAAD//wUAAAAFAAAAAAAAAAUAAAAFAAAAAAABAAUAAAAFAAAAAAACAAUAAAAFAAAAAAADAAUAAAAFAAAAAAAEAAUAAAAFAAAAAAAFAAUAAAAFAAAAAAAGAAUAAAAFAAAAAAAHAAUAAAAFAAAAAAAIAAUAAAAFAAAAAAAJAAUAAAAFAAAAAAAKAAUAAAAFAAAAAAALAAUAAAAFAAAAAAAMAAUAAAAFAAAAAAANAAUAAAAFAAAAAAAOAAUAAAAFAAAAAAAPAAUAAAAFAAAAAAAPAAQAAAAFAAAAAAAOAAQAAAAFAAAAAAANAAQAAAAFAAAAAAAMAAQAAAAFAAAAAAAPAAYAAAAFAAAAAAAOAAYAAAAFAAAAAAANAAYAAAAFAAAAAAAMAAYAAAAFAAAAAAALAAYAAAAFAAAAAAAKAAYAAAAFAAAAAAAJAAYAAAAFAAAAAAAIAAYAAAAFAAAAAAAHAAYAAAAFAAAAAAAGAAYAAAAFAAAAAAAFAAYAAAAFAAAAAAAEAAYAAAAFAAAAAAADAAYAAAAFAAAAAAACAAYAAAAFAAAAAAABAAYAAAAFAAAAAAAAAAYAAAAFAAAAAAD//wYAAAAFAAAAAAD+/wYAAAAFAAAAAAD9/wYAAAAFAAAAAAD8/wYAAAAFAAAAAAD7/wYAAAAFAAAAAAD6/wYAAAAFAAAAAAD5/wYAAAAFAAAAAAD4/wYAAAAFAAAAAAD4/wcAAAAFAAAAAAD5/wcAAAAFAAAAAAD6/wcAAAAFAAAAAAD7/wcAAAAFAAAAAAD8/wcAAAAFAAAAAAD9/wcAAAAFAAAAAAD+/wcAAAAFAAAAAAD//wcAAAAFAAAAAAAAAAcAAAAFAAAAAAABAAcAAAAFAAAAAAACAAcAAAAFAAAAAAADAAcAAAAFAAAAAAAEAAcAAAAFAAAAAAAFAAcAAAAFAAAAAAAGAAcAAAAFAAAAAAAHAAcAAAAFAAAAAAAIAAcAAAAFAAAAAAAJAAcAAAAFAAAAAAAKAAcAAAAFAAAAAAALAAcAAAAFAAAAAAAMAAcAAAAFAAAAAAANAAcAAAAFAAAAAAAOAAcAAAAFAAAAAAAPAAcAAAAFAAAAAAAPAAgAAAAFAAAAAAAOAAgAAAAFAAAAAAANAAgAAAAFAAAAAAAMAAgAAAAFAAAAAAALAAgAAAAFAAAAAAAKAAgAAAAFAAAAAAAJAAgAAAAFAAAAAAAIAAgAAAAFAAAAAAAHAAgAAAAFAAAAAAAGAAgAAAAFAAAAAAAFAAgAAAAFAAAAAAAEAAgAAAAFAAAAAAADAAgAAAAFAAAAAAACAAgAAAAFAAAAAAABAAgAAAAFAAAAAAAAAAgAAAAFAAAAAAD//wgAAAAFAAAAAAD+/wgAAAAFAAAAAAD9/wgAAAAFAAAAAAD8/wgAAAAFAAAAAAD7/wgAAAAFAAAAAAD6/wgAAAAFAAAAAAD5/wgAAAAFAAAAAAD4/wgAAAAFAAAAAAD4/wkAAAAFAAAAAAD5/wkAAAAFAAAAAAD6/wkAAAAFAAAAAAD7/wkAAAAFAAAAAAD8/wkAAAAFAAAAAAD9/wkAAAAFAAAAAAD+/wkAAAAFAAAAAAD//wkAAAAFAAAAAAAAAAkAAAAFAAAAAAABAAkAAAAFAAAAAAACAAkAAAAFAAAAAAADAAkAAAAFAAAAAAAEAAkAAAAFAAAAAAAFAAkAAAAFAAAAAAAGAAkAAAAFAAAAAAAHAAkAAAAFAAAAAAAIAAkAAAAFAAAAAAAJAAkAAAAFAAAAAAAKAAkAAAAFAAAAAAALAAkAAAAFAAAAAAAMAAkAAAAFAAAAAAANAAkAAAAFAAAAAAAOAAkAAAAFAAAAAAAPAAkAAAAFAAAAAAAGAAMAAAAMAAAAAAALAAIAAAAMAAAAAAAOAAIAAAAQAAAAAAAKAAMAAAAPAAAAAAA=")
+tile_set = SubResource("TileSet_of57s")
 
 [node name="Player" parent="." unique_id=95631268 instance=ExtResource("2_v0l8b")]
 position = Vector2(256, 106)
-
-[node name="slasher" parent="." unique_id=1523544757 instance=ExtResource("5_4j5ol")]
-position = Vector2(1554, 244)
-
-[node name="slasher2" parent="." unique_id=1369110016 instance=ExtResource("5_4j5ol")]
-position = Vector2(1076, 246)
-
-[node name="slasher3" parent="." unique_id=2143507679 instance=ExtResource("5_4j5ol")]
-position = Vector2(672, 170)
-
-[node name="slasher4" parent="." unique_id=1059613532 instance=ExtResource("5_4j5ol")]
-position = Vector2(-775, 292)
-
-[node name="gunner" parent="." unique_id=797428297 instance=ExtResource("6_p1hux")]
-position = Vector2(1405, 352)
-
-[node name="gunner2" parent="." unique_id=748776088 instance=ExtResource("6_p1hux")]
-position = Vector2(971, 371)
-
-[node name="gunner3" parent="." unique_id=928841175 instance=ExtResource("6_p1hux")]
-position = Vector2(-389, 341)
-
-[node name="gunner4" parent="." unique_id=1373850968 instance=ExtResource("6_p1hux")]
-position = Vector2(-634, 360)
-
-[node name="sniper" parent="." unique_id=1567444799 instance=ExtResource("7_of57s")]
-position = Vector2(1861, 385)
-
-[node name="sniper2" parent="." unique_id=2049020502 instance=ExtResource("7_of57s")]
-position = Vector2(-881, 385)

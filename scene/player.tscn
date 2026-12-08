@@ -67,7 +67,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_dk1vr"]
 resource_name = "shoot"
-length = 0.19999999999999998
+length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -155,7 +155,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_ihjo1"]
 resource_name = "walk"
-length = 0.39999999999999997
+length = 0.4
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -217,3 +217,7 @@ libraries/ = SubResource("AnimationLibrary_hp4bs")
 
 [node name="mouv" type="AnimationPlayer" parent="." unique_id=603413554]
 libraries/ = SubResource("AnimationLibrary_dk1vr")
+
+[node name="CoyoteTimer" type="Timer" parent="." unique_id=693870150]
+wait_time = 0.12
+one_shot = true
