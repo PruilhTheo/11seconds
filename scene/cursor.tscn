@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://ditabfqxwvhk7"]
+
+[ext_resource type="Texture2D" uid="uid://glgk1ueaojwq" path="res://art/cursor.png" id="1_37uh6"]
+[ext_resource type="Script" uid="uid://ck6pg2uw5vsmv" path="res://script/cursor.gd" id="1_hi8l7"]
+
+[node name="cursor" type="CanvasLayer" unique_id=1915902614]
+layer = 10
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=552027401]
+z_index = 7
+texture_filter = 1
+scale = Vector2(3, 3)
+texture = ExtResource("1_37uh6")
+script = ExtResource("1_hi8l7")

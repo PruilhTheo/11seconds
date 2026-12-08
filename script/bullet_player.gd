@@ -1,7 +1,7 @@
 extends Node2D
 
 const SPEED = 1200.0
-const LIFETIME = 3.0
+const LIFETIME = 1
 
 var direction = Vector2.RIGHT
 var shooter: CollisionObject2D   

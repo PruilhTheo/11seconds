@@ -5,6 +5,8 @@
 [ext_resource type="Script" uid="uid://3e60bg3igek0" path="res://script/camera_2d.gd" id="3_fvtld"]
 [ext_resource type="Texture2D" uid="uid://bwupdeaqf4fb1" path="res://art/cboy-Sheet.png" id="3_s4jxa"]
 [ext_resource type="Texture2D" uid="uid://m7lh75bg4q1t" path="res://art/guntemp-Sheet.png" id="5_s4jxa"]
+[ext_resource type="Texture2D" uid="uid://cdtm34tufcebx" path="res://art/barel.png" id="6_oh5ij"]
+[ext_resource type="Shader" uid="uid://owopqbqrm225" path="res://shaders/mono.gdshader" id="7_hp4bs"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4v7s"]
 radius = 18.0
@@ -15,7 +17,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("ancre/flip/gun:frame")
+tracks/0/path = NodePath("layerPlayer/ancre/flip/gun:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -27,7 +29,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("ancre/flip/gun:rotation")
+tracks/1/path = NodePath("layerPlayer/ancre/flip/gun:rotation")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -43,7 +45,7 @@ length = 1.5
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("ancre/flip/gun:rotation")
+tracks/0/path = NodePath("layerPlayer/ancre/flip/gun:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -55,7 +57,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("ancre/flip/gun:frame")
+tracks/1/path = NodePath("layerPlayer/ancre/flip/gun:frame")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -71,7 +73,7 @@ length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("ancre/flip/gun:rotation")
+tracks/0/path = NodePath("layerPlayer/ancre/flip/gun:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -93,7 +95,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/path = NodePath("layerPlayer/Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -109,11 +111,11 @@ length = 0.3
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/path = NodePath("layerPlayer/Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.2, 0.26666668, 0.3),
+"times": PackedFloat32Array(0, 0.033333335, 0.06666667, 0.16666667, 0.23333333, 0.3),
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [6, 7, 8, 8, 7, 6]
@@ -126,7 +128,7 @@ loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/path = NodePath("layerPlayer/Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -143,7 +145,7 @@ loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/path = NodePath("layerPlayer/Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -160,7 +162,7 @@ loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/path = NodePath("layerPlayer/Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -179,15 +181,116 @@ _data = {
 &"walk": SubResource("Animation_ihjo1")
 }
 
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_oh5ij"]
+shader = ExtResource("7_hp4bs")
+shader_parameter/intensity = 1.0
+shader_parameter/contrast = 1.0
+
+[sub_resource type="Animation" id="Animation_u7b46"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/barel:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/barel:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_j4wxg"]
+resource_name = "reload"
+length = 1.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/barel:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.1333333, 1.5),
+"transitions": PackedFloat32Array(3.2490087, 0.35355344, 1),
+"update": 0,
+"values": [0.0, 25.10656128993843, 31.424654]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CanvasLayer/barel:frame")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1.1333333),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_34jf3"]
+resource_name = "shoot"
+length = 0.19999999999999998
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/barel:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(0.5946029, 0.37892917, 1),
+"update": 0,
+"values": [0.0, 2.9897490086662857, 0.0]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_u7b46"]
+_data = {
+&"RESET": SubResource("Animation_u7b46"),
+&"reload": SubResource("Animation_j4wxg"),
+&"shoot": SubResource("Animation_34jf3")
+}
+
 [node name="Player" type="CharacterBody2D" unique_id=95631268 groups=["player"]]
 script = ExtResource("1_hjaqi")
 bullet_scene = ExtResource("2_ct4mp")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2066421594]
+[node name="layerPlayer" type="CanvasLayer" parent="." unique_id=1460317259]
+layer = 2
+follow_viewport_enabled = true
+
+[node name="Sprite2D" type="Sprite2D" parent="layerPlayer" unique_id=2066421594]
 texture_filter = 1
 scale = Vector2(0.775, 0.775)
 texture = ExtResource("3_s4jxa")
 hframes = 9
+
+[node name="ancre" type="Node2D" parent="layerPlayer" unique_id=2133713866]
+
+[node name="flip" type="Node2D" parent="layerPlayer/ancre" unique_id=197048619]
+
+[node name="gun" type="Sprite2D" parent="layerPlayer/ancre/flip" unique_id=1908867762]
+texture_filter = 1
+position = Vector2(22, 2)
+scale = Vector2(0.08, 0.08)
+texture = ExtResource("5_s4jxa")
+hframes = 3
+
+[node name="tip" type="Node2D" parent="layerPlayer/ancre/flip/gun" unique_id=2033371738]
+position = Vector2(450, -100)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2133715955]
 position = Vector2(0, 6)
@@ -198,20 +301,6 @@ position_smoothing_enabled = true
 script = ExtResource("3_fvtld")
 target = NodePath("..")
 
-[node name="ancre" type="Node2D" parent="." unique_id=2133713866]
-
-[node name="flip" type="Node2D" parent="ancre" unique_id=197048619]
-
-[node name="gun" type="Sprite2D" parent="ancre/flip" unique_id=1908867762]
-texture_filter = 1
-position = Vector2(22, 2)
-scale = Vector2(0.08, 0.08)
-texture = ExtResource("5_s4jxa")
-hframes = 3
-
-[node name="tip" type="Node2D" parent="ancre/flip/gun" unique_id=2033371738]
-position = Vector2(450, -100)
-
 [node name="reload" type="AnimationPlayer" parent="." unique_id=414682798]
 libraries/ = SubResource("AnimationLibrary_hp4bs")
 
@@ -221,3 +310,21 @@ libraries/ = SubResource("AnimationLibrary_dk1vr")
 [node name="CoyoteTimer" type="Timer" parent="." unique_id=693870150]
 wait_time = 0.12
 one_shot = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1577141477]
+
+[node name="barel" type="Sprite2D" parent="CanvasLayer" unique_id=486200208]
+texture_filter = 1
+position = Vector2(104, 96)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("6_oh5ij")
+hframes = 7
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1978918619]
+visible = false
+material = SubResource("ShaderMaterial_oh5ij")
+offset_right = 1239.0
+offset_bottom = 671.0
+
+[node name="barl" type="AnimationPlayer" parent="." unique_id=75591587]
+libraries/ = SubResource("AnimationLibrary_u7b46")

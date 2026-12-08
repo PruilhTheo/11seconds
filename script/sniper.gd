@@ -5,8 +5,8 @@ var afterShoot = false
 var alive = true
 var detect = false
 
-const AIM_TIME = 2.0
-const AFTER_SHOOT_TIME = 2.0
+const AIM_TIME = 1.0
+const AFTER_SHOOT_TIME = 1.5
 var timer = AIM_TIME
 
 var history: Array = []

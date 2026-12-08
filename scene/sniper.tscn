@@ -9,7 +9,7 @@ radius = 28.0
 height = 76.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
-radius = 1055.002
+radius = 2021.9943
 
 [node name="sniper" type="CharacterBody2D" unique_id=1567444799 groups=["enemie"]]
 script = ExtResource("1_q3dxk")

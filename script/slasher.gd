@@ -1,8 +1,8 @@
 extends CharacterBody2D
 
-const SPEED = 300.0
+const SPEED = 450.0
 const ACCEL = 5.0
-const JUMP_VELOCITY = -600.0
+const JUMP_VELOCITY = -700.0
 const WINDUP_TIME = 0.3
 const COOLDOWN_TIME = 1.0
 

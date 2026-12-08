@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://cwa272mhcimfa" path="res://icon.svg" id="2_74c72"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4v7s"]
-radius = 18.0
+radius = 13.0
 height = 76.0
 
 [node name="bullet_sniper" type="Node2D" unique_id=1649575756]
@@ -13,7 +13,7 @@ script = ExtResource("1_r1iq7")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=128359592]
 position = Vector2(-0.50000095, -0.9999981)
 rotation = 1.5707964
-scale = Vector2(0.3, 0.615)
+scale = Vector2(0.225, 0.615)
 texture = ExtResource("2_74c72")
 
 [node name="detect" type="Area2D" parent="." unique_id=1962105535]

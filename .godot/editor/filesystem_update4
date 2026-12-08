@@ -1,3 +1,15 @@
 res://scene/main.tscn
+res://script/slasher.gd
 res://scene/player.tscn
 res://script/player.gd
+res://scene/cursor.tscn
+res://scene/cursor.gd
+res://scene/canvas_layer.tscn
+res://script/bullet_sniper.gd
+res://script/sniper.gd
+res://scene/bullet_sniper.tscn
+res://scene/sniper.tscn
+res://script/global.gd
+res://shaders/mono.gdshader
+res://script/bullet_player.gd
+res://script/gunner.gd
