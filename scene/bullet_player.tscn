@@ -3,6 +3,10 @@
 [ext_resource type="Texture2D" uid="uid://cwa272mhcimfa" path="res://icon.svg" id="1_i54jc"]
 [ext_resource type="Script" uid="uid://0d5cvdlwhqr1" path="res://script/bullet_player.gd" id="1_w85w6"]
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4v7s"]
+radius = 21.0
+height = 84.0
+
 [node name="bulletPlayer" type="Node2D" unique_id=492291178]
 script = ExtResource("1_w85w6")
 
@@ -11,3 +15,11 @@ position = Vector2(-0.50000095, -0.9999981)
 rotation = 1.5707964
 scale = Vector2(0.3, 0.615)
 texture = ExtResource("1_i54jc")
+
+[node name="detect" type="Area2D" parent="." unique_id=895113367]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="detect" unique_id=1786759812]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_g4v7s")
+
+[connection signal="body_entered" from="detect" to="." method="_on_detect_body_entered"]

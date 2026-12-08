@@ -12,6 +12,8 @@ var alive = true
 var rewinding = false
 var history: Array = []
 
+var hit = false
+
 
 func _ready():
 	add_to_group("bullets")
@@ -34,21 +36,15 @@ func _physics_process(delta):
 		var query = PhysicsRayQueryParameters2D.create(from, to)
 		if shooter:
 			query.exclude = [shooter.get_rid()]
-		var hit = get_world_2d().direct_space_state.intersect_ray(query)
 
 		if hit:
-			global_position = hit.position
-			var body = hit.collider
-			if body.is_in_group("enemie"):
-				body.take_damage()
-			die()
+			pass
 		else:
 			global_position = to
 			life -= delta
 			if life <= 0:
 				die()
 	elif not history[0].alive:
-		# Morte depuis plus longtemps que la durée du rewind
 		queue_free()
 
 
@@ -71,3 +67,12 @@ func set_rewinding(value: bool):
 func die():
 	alive = false
 	visible = false
+
+
+func _on_detect_body_entered(body: Node2D) -> void:
+	if body.is_in_group("enemie") and alive:
+		hit = true
+		body.take_damage()
+	if !body.is_in_group("player"):
+		die()
+	

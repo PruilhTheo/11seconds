@@ -1,6 +1,6 @@
 extends Node2D
 
-const SPEED = 2500.0
+const SPEED = 1500.0
 const LIFETIME = 11.0
 
 var direction = Vector2.RIGHT
@@ -11,6 +11,8 @@ var life = LIFETIME
 var alive = true
 var rewinding = false
 var history: Array = []
+
+var hit = false
 
 
 func _ready():
@@ -31,18 +33,8 @@ func _physics_process(delta):
 		var from = global_position
 		var to = from + direction * SPEED * delta
 
-		var query = PhysicsRayQueryParameters2D.create(from, to)
-		if shooter:
-			query.exclude = [shooter.get_rid()]
-		var hit = get_world_2d().direct_space_state.intersect_ray(query)
-
 		if hit:
-			global_position = hit.position
-			var body = hit.collider
-			if body.is_in_group("player"):
-				body.rewind()
-				print("bleurk")
-			die()
+			pass
 		else:
 			global_position = to
 			life -= delta
@@ -72,3 +64,11 @@ func set_rewinding(value: bool):
 func die():
 	alive = false
 	visible = false
+
+
+func _on_detect_body_entered(body: Node2D) -> void:
+	if body.is_in_group("player") and alive:
+		hit = true
+		body.rewind()
+	if !body.is_in_group("enemie"):
+		die()

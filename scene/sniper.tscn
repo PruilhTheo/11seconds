@@ -2,22 +2,7 @@
 
 [ext_resource type="Script" uid="uid://cyiha1j3ydmmv" path="res://script/sniper.gd" id="1_q3dxk"]
 [ext_resource type="Texture2D" uid="uid://cwa272mhcimfa" path="res://icon.svg" id="1_snucy"]
-[ext_resource type="Script" uid="uid://ccsg1lodcddwl" path="res://script/bullet_sniper.gd" id="2_xsqry"]
-
-[sub_resource type="PackedScene" id="PackedScene_srjqa"]
-_bundled = {
-"conn_count": 0,
-"conns": PackedInt32Array(),
-"editable_instances": [],
-"id_paths": [],
-"names": PackedStringArray("bullet_sniper", "script", "Node2D", "Sprite2D", "position", "rotation", "scale", "texture"),
-"node_count": 2,
-"node_ids": PackedInt32Array(1649575756, 128359592),
-"node_paths": [],
-"nodes": PackedInt32Array(-1, -1, 2, 0, -1, 1, 1, 0, 0, 0, 0, 3, 3, -1, 4, 4, 1, 5, 2, 6, 3, 7, 4, 0),
-"variants": [ExtResource("2_xsqry"), Vector2(-0.50000095, -0.9999981), 1.5707964, Vector2(0.3, 0.615), ExtResource("1_snucy")],
-"version": 3
-}
+[ext_resource type="PackedScene" uid="uid://ccxc6wh2w50qs" path="res://scene/bullet_sniper.tscn" id="2_xsqry"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4v7s"]
 radius = 28.0
@@ -28,7 +13,7 @@ radius = 1055.002
 
 [node name="sniper" type="CharacterBody2D" unique_id=1567444799 groups=["enemie"]]
 script = ExtResource("1_q3dxk")
-bullet_scene = SubResource("PackedScene_srjqa")
+bullet_scene = ExtResource("2_xsqry")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1565549009]
 modulate = Color(1, 0, 1, 1)

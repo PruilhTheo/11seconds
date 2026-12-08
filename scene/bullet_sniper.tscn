@@ -3,6 +3,10 @@
 [ext_resource type="Script" uid="uid://ccsg1lodcddwl" path="res://script/bullet_sniper.gd" id="1_r1iq7"]
 [ext_resource type="Texture2D" uid="uid://cwa272mhcimfa" path="res://icon.svg" id="2_74c72"]
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4v7s"]
+radius = 18.0
+height = 76.0
+
 [node name="bullet_sniper" type="Node2D" unique_id=1649575756]
 script = ExtResource("1_r1iq7")
 
@@ -11,3 +15,11 @@ position = Vector2(-0.50000095, -0.9999981)
 rotation = 1.5707964
 scale = Vector2(0.3, 0.615)
 texture = ExtResource("2_74c72")
+
+[node name="detect" type="Area2D" parent="." unique_id=1962105535]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="detect" unique_id=1689492667]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_g4v7s")
+
+[connection signal="body_entered" from="detect" to="." method="_on_detect_body_entered"]
