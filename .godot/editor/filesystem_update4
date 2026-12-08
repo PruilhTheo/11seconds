@@ -1,3 +1,2 @@
-res://scene/player.tscn
-res://script/player.gd
 res://scene/main.tscn
+res://script/player.gd

@@ -152,6 +152,19 @@ func max_history() -> int:
 func record_state():
 	if history.size() >= max_history():
 		history.pop_front()
+
+	var reload_anim := ""
+	var reload_pos := 0.0
+	if $reload.is_playing():
+		reload_anim = $reload.current_animation
+		reload_pos = $reload.current_animation_position
+
+	var mouv_anim := ""
+	var mouv_pos := 0.0
+	if $mouv.current_animation != "":
+		mouv_anim = $mouv.current_animation
+		mouv_pos = $mouv.current_animation_position
+
 	history.append({
 		"pos": global_position,
 		"aim": $ancre.rotation,
@@ -162,11 +175,11 @@ func record_state():
 		"dash_timer": dash_timer,
 		"dash_recharge": dash_recharge,
 		"peut_dash": peutDash,
-		"anim": $mouv.current_animation,
-		"anim_pos": $mouv.current_animation_position,
+		"anim": mouv_anim,
+		"anim_pos": mouv_pos,
 		"facing": facing,
-		"reload_anim": $reload.current_animation,
-		"reload_anim_pos": $reload.current_animation_position,
+		"reload_anim": reload_anim,
+		"reload_anim_pos": reload_pos,
 	})
 
 # Remonte dans le temp
