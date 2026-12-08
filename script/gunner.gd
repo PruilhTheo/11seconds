@@ -43,8 +43,9 @@ func _physics_process(delta: float) -> void:
 	if detect:
 		timer -= delta
 		if timer <= 0:
-			shoot()
-			timer = SHOOT_INTERVAL
+			if has_line_of_sight():
+				shoot()
+				timer = SHOOT_INTERVAL
 
 	# Déplacement
 	var target_vx := 0.0
@@ -132,3 +133,16 @@ func _on_fear_body_exited(body: Node2D) -> void:
 	if body == player:
 		peur = false
 		cour = true
+
+func has_line_of_sight() -> bool:
+	var space := get_world_2d().direct_space_state
+	var query := PhysicsRayQueryParameters2D.create(
+		$ancre/sniper.global_position,
+		player.global_position
+	)
+	query.exclude = [self.get_rid()]
+	query.collision_mask = 1
+	var result := space.intersect_ray(query)
+	if result.is_empty():
+		return true
+	return result.collider == player

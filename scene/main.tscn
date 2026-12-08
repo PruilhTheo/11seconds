@@ -4,6 +4,9 @@
 [ext_resource type="Script" uid="uid://cli14fywr6sco" path="res://script/main.gd" id="1_wp4xf"]
 [ext_resource type="PackedScene" uid="uid://bgvm0euxvmvlc" path="res://scene/player.tscn" id="2_v0l8b"]
 [ext_resource type="Texture2D" uid="uid://cwa272mhcimfa" path="res://icon.svg" id="5_0ha60"]
+[ext_resource type="PackedScene" uid="uid://dcw4q0ordrv7v" path="res://scene/slasher.tscn" id="5_4j5ol"]
+[ext_resource type="PackedScene" uid="uid://co52oykwkhr1n" path="res://scene/gunner.tscn" id="6_p1hux"]
+[ext_resource type="PackedScene" uid="uid://dk1kby5r55svv" path="res://scene/sniper.tscn" id="7_of57s"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
 size = Vector2(2861, 20)
@@ -34,9 +37,6 @@ offset_bottom = 28.0
 scale = Vector2(31.814152, 3.0119276)
 color = Color(0.18000486, 0.18000486, 0.18000486, 1)
 
-[node name="Player" parent="." unique_id=95631268 instance=ExtResource("2_v0l8b")]
-position = Vector2(256, 106)
-
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1320662441]
 position = Vector2(633, 425)
 
@@ -48,3 +48,36 @@ shape = SubResource("RectangleShape2D_yf5fn")
 position = Vector2(52, -72)
 scale = Vector2(1, 1.3199999)
 texture = ExtResource("5_0ha60")
+
+[node name="Player" parent="." unique_id=95631268 instance=ExtResource("2_v0l8b")]
+position = Vector2(256, 106)
+
+[node name="slasher" parent="." unique_id=1523544757 instance=ExtResource("5_4j5ol")]
+position = Vector2(1554, 244)
+
+[node name="slasher2" parent="." unique_id=1369110016 instance=ExtResource("5_4j5ol")]
+position = Vector2(1076, 246)
+
+[node name="slasher3" parent="." unique_id=2143507679 instance=ExtResource("5_4j5ol")]
+position = Vector2(672, 170)
+
+[node name="slasher4" parent="." unique_id=1059613532 instance=ExtResource("5_4j5ol")]
+position = Vector2(-775, 292)
+
+[node name="gunner" parent="." unique_id=797428297 instance=ExtResource("6_p1hux")]
+position = Vector2(1405, 352)
+
+[node name="gunner2" parent="." unique_id=748776088 instance=ExtResource("6_p1hux")]
+position = Vector2(971, 371)
+
+[node name="gunner3" parent="." unique_id=928841175 instance=ExtResource("6_p1hux")]
+position = Vector2(-389, 341)
+
+[node name="gunner4" parent="." unique_id=1373850968 instance=ExtResource("6_p1hux")]
+position = Vector2(-634, 360)
+
+[node name="sniper" parent="." unique_id=1567444799 instance=ExtResource("7_of57s")]
+position = Vector2(1861, 385)
+
+[node name="sniper2" parent="." unique_id=2049020502 instance=ExtResource("7_of57s")]
+position = Vector2(-881, 385)

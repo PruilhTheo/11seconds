@@ -36,7 +36,7 @@ func _physics_process(delta: float) -> void:
 
 	if not afterShoot:
 		$ancre.look_at(player.global_position)
-		if timer <= 0 and detect == true:
+		if timer <= 0 and detect == true and has_line_of_sight():
 			shoot()
 			afterShoot = true
 			timer = AFTER_SHOOT_TIME
@@ -94,11 +94,23 @@ func compute_rewind() -> void:
 func _on_detect_body_entered(body: Node2D) -> void:
 	if body == player:
 		detect = true
-		print("in")
 
 
 func _on_detect_body_exited(body: Node2D) -> void:
 	if body == player:
 		detect = false
 		timer = AIM_TIME
-		print("out")
+
+
+func has_line_of_sight() -> bool:
+	var space := get_world_2d().direct_space_state
+	var query := PhysicsRayQueryParameters2D.create(
+		$ancre/sniper.global_position,
+		player.global_position
+	)
+	query.exclude = [self.get_rid()]
+	query.collision_mask = 1
+	var result := space.intersect_ray(query)
+	if result.is_empty():
+		return true
+	return result.collider == player
