@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://m7lh75bg4q1t" path="res://art/guntemp-Sheet.png" id="5_s4jxa"]
 [ext_resource type="Texture2D" uid="uid://cdtm34tufcebx" path="res://art/barel.png" id="6_oh5ij"]
 [ext_resource type="Shader" uid="uid://owopqbqrm225" path="res://shaders/mono.gdshader" id="7_hp4bs"]
+[ext_resource type="Texture2D" uid="uid://n7kutw2siax" path="res://art/fleche.png" id="8_2fvbb"]
+[ext_resource type="Texture2D" uid="uid://gpee4veb602m" path="res://art/watch.png" id="8_g2vtq"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4v7s"]
 radius = 18.0
@@ -243,7 +245,7 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_34jf3"]
 resource_name = "shoot"
-length = 0.19999999999999998
+length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -313,12 +315,44 @@ one_shot = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1577141477]
 
+[node name="truc" type="ColorRect" parent="CanvasLayer" unique_id=157910672]
+offset_left = -524.0
+offset_top = -245.0
+offset_right = -484.0
+offset_bottom = -205.0
+rotation = -0.29190952
+scale = Vector2(29.164516, 14.422783)
+color = Color(0.5237116, 0.34626663, 0.19014245, 1)
+
+[node name="truc2" type="ColorRect" parent="CanvasLayer" unique_id=608485576]
+offset_left = -295.0
+offset_top = 258.0
+offset_right = -255.0
+offset_bottom = 298.0
+rotation = -0.29190952
+scale = Vector2(29.164516, 0.78613186)
+color = Color(0.37436473, 0.23927563, 0.12126777, 1)
+
 [node name="barel" type="Sprite2D" parent="CanvasLayer" unique_id=486200208]
 texture_filter = 1
-position = Vector2(104, 96)
+position = Vector2(312, 82)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("6_oh5ij")
 hframes = 7
+
+[node name="watchfull" type="Node2D" parent="CanvasLayer" unique_id=1266286567]
+
+[node name="watch" type="Sprite2D" parent="CanvasLayer/watchfull" unique_id=1947399601]
+texture_filter = 1
+position = Vector2(124, 120)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("8_g2vtq")
+
+[node name="tige" type="Sprite2D" parent="CanvasLayer/watchfull" unique_id=1300060971]
+texture_filter = 1
+position = Vector2(123.00001, 120)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("8_2fvbb")
 
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1978918619]
 visible = false

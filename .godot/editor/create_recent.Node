@@ -1,14 +1,14 @@
+Sprite2D
+Node2D
+ColorRect
 TextureRect
 PointLight2D
 CanvasLayer
 CanvasGroup
-ColorRect
-Sprite2D
 AnimationPlayer
 Parallax2D
 Timer
 TileMapLayer
 CollisionShape2D
 Area2D
-Node2D
 CharacterBody2D
