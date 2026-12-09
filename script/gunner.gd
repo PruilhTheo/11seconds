@@ -136,13 +136,28 @@ func _on_fear_body_exited(body: Node2D) -> void:
 
 func has_line_of_sight() -> bool:
 	var space := get_world_2d().direct_space_state
-	var query := PhysicsRayQueryParameters2D.create(
-		$ancre/sniper.global_position,
-		player.global_position
-	)
-	query.exclude = [self.get_rid()]
-	query.collision_mask = 1
-	var result := space.intersect_ray(query)
-	if result.is_empty():
-		return true
-	return result.collider == player
+	var from: Vector2 = $ancre/sniper.global_position
+	var to: Vector2 = player.global_position
+
+	var exclude: Array[RID] = [get_rid()]
+
+	while true:
+		var query := PhysicsRayQueryParameters2D.create(from, to)
+		query.exclude = exclude
+		query.collision_mask = 1
+		var result := space.intersect_ray(query)
+
+		if result.is_empty():
+			return true
+		if result.collider == player:
+			return true
+
+		# Truc du groupe way
+		if result.collider is Node and result.collider.is_in_group("way"):
+			exclude.append(result.rid)
+			continue
+
+		# Autre chose
+		return false
+
+	return false

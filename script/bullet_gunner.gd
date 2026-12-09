@@ -71,6 +71,6 @@ func _on_detect_body_entered(body: Node2D) -> void:
 	if body.is_in_group("player") and alive:
 		hit = true
 		body.rewind()
-	if !body.is_in_group("enemie"):
+	if !body.is_in_group("enemie") and !body.is_in_group("way"):
 		die()
 	

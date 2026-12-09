@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://ek01523nqafu"]
+
+[ext_resource type="Texture2D" uid="uid://b51l71xuc6st3" path="res://art/maison2.png" id="1_fmq77"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(378.88892, 22.222223)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yf5fn"]
+size = Vector2(272.22223, 20)
+
+[node name="maison2" type="Sprite2D" unique_id=1402059433]
+texture_filter = 1
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("1_fmq77")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=699553465 groups=["way"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1264612163]
+position = Vector2(-2.2222223, 17.777779)
+shape = SubResource("RectangleShape2D_g4v7s")
+one_way_collision = true
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1829863069]
+position = Vector2(28.88889, -130)
+shape = SubResource("RectangleShape2D_yf5fn")
+one_way_collision = true

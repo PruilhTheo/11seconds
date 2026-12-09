@@ -17,6 +17,8 @@ const FRICTION = 4000.0
 var sprite_offset := Vector2.ZERO
 var ancre_offset := Vector2.ZERO
 
+var anim_voulue := ""
+
 # ---------- Dash ----------
 const DASH_SPEED = 1300.0
 const DASH_DURATION = 0.10
@@ -51,10 +53,17 @@ var rewinding: bool = false
 var history: Array = []
 
 
+var listTige = [0.0, 32.0, 62.5, 95.0, 129.5, 162.0, 197.5, 232.5, 263.5, 298.5, 330.0, 360.0]
+var index = 0
+@onready var watch = $wat/watchfull/watch
+@onready var tige = $wat/watchfull/tige
+
+
 func _ready() -> void:
-	# On garde la position de départ (par rapport au joueur) comme décalage
 	sprite_offset = sprite.position
 	ancre_offset = ancre.position
+	tige.rotation_degrees = listTige[index]
+	watch.frame = index
 	sync_visuels()
 
 
@@ -86,6 +95,8 @@ func _physics_process(delta):
 		if dash_recharge >= DASH_RECHARGE_TIME:
 			dash_recharge = 0.0
 			peutDash = true
+			$dashan.play("new_animation")
+			$CanvasLayer/dash.frame = 0
 
 	# Direction regardée (pour le dash)
 	var input_dir = Input.get_axis("gauche", "droite")
@@ -96,14 +107,21 @@ func _physics_process(delta):
 	if dash_timer > 0:
 		dash_timer -= delta
 		velocity = dash_direction * DASH_SPEED
+		if is_on_floor():
+			velocity.y = 10.0
 	else:
 		# Lancer un dash
 		if Input.is_action_just_pressed("dash") and peutDash == true:
+			$dashan.play("new_animation")
+			$CanvasLayer/dash.frame = 1
 			peutDash = false
 			dash_timer = DASH_DURATION
 			dash_direction = Vector2(facing, 0)
 			velocity = dash_direction * DASH_SPEED
+			if is_on_floor():
+				velocity.y = 10.0
 			$mouv.play("dash")
+			anim_voulue = ""
 		else:
 			# Gravité
 			if not is_on_floor():
@@ -125,7 +143,9 @@ func _physics_process(delta):
 
 	update_attack(delta)
 	var etait_au_sol := is_on_floor()
+	
 	move_and_slide()
+		
 	if etait_au_sol and not is_on_floor() and velocity.y >= 0.0:
 		coyoteTimer.start()
 	sync_visuels()
@@ -210,6 +230,12 @@ func record_state():
 	if $mouv.current_animation != "":
 		mouv_anim = $mouv.current_animation
 		mouv_pos = $mouv.current_animation_position
+		
+	var dashan_anim := ""
+	var dashan_pos := 0.0
+	if $dashan.is_playing():
+		dashan_anim = $dashan.current_animation
+		dashan_pos = $dashan.current_animation_position
 
 	history.append({
 		"pos": global_position,
@@ -230,6 +256,9 @@ func record_state():
 		"barl_anim_pos": barl_pos,
 		"barel_frame": $CanvasLayer/barel.frame,
 		"barel_rot": $CanvasLayer/barel.rotation,
+		"dashan_anim": dashan_anim,
+		"dashan_anim_pos": dashan_pos,
+		"dash_frame": $CanvasLayer/dash.frame,
 	})
 
 
@@ -265,10 +294,20 @@ func compute_rewind(delta: float) -> void:
 		$barl.seek(s.barl_anim_pos, true)
 	else:
 		$barl.stop()
+		
+	if s.dashan_anim != "":
+		if $dashan.current_animation != s.dashan_anim:
+			$dashan.play(s.dashan_anim)
+		$dashan.pause()
+		$dashan.seek(s.dashan_anim_pos, true)
+	else:
+		$dashan.stop()
 
-	# Appliqué après les animations : la valeur enregistrée gagne
 	$CanvasLayer/barel.frame = s.barel_frame
 	$CanvasLayer/barel.rotation = s.barel_rot
+	$CanvasLayer/barel.frame = s.barel_frame
+	$CanvasLayer/barel.rotation = s.barel_rot
+	$CanvasLayer/dash.frame = s.dash_frame
 
 	rewind_frames_left -= 1
 
@@ -282,12 +321,17 @@ func compute_rewind(delta: float) -> void:
 		$CollisionShape2D.set_deferred("disabled", false)
 		rewinding = false
 		get_tree().call_group("bullets", "set_rewinding", false)
+		watch.frame += 1
+		$click.play("click")
+		anim_voulue = ""
 		if s.anim != "":
 			$mouv.play()
 		if s.reload_anim != "":
 			$reload.play()
 		if s.barl_anim != "":
 			$barl.play()
+		if s.dashan_anim != "":
+			$dashan.play()
 
 
 # Applique le remonte dans le temp
@@ -296,12 +340,17 @@ func rewind() -> void:
 		rewinds_left -= 1
 		rewind_frames_left = int(REWIND_TIME * Engine.physics_ticks_per_second)
 		rewinding = true
-
+		
+		index = mini(index + 1, listTige.size() - 1)
+		var tween := create_tween()
+		tween.tween_property(tige, "rotation_degrees", listTige[index], 1)
+		
 		coyoteTimer.stop()
 		$CollisionShape2D.set_deferred("disabled", true)
 		get_tree().call_group("bullets", "set_rewinding", true)
 	else :
 		print("mort")
+		get_tree().reload_current_scene()
 
 
 func update_animation() -> void:
@@ -314,11 +363,17 @@ func update_animation() -> void:
 	var anim := "idle"
 
 	if not is_on_floor():
-		anim = "fall"
+		if velocity.y < 0.0:
+			anim = "jump"
+		elif coyoteTimer.is_stopped():
+			anim = "fall"
+		else:
+			anim = anim_voulue if anim_voulue != "" else "idle"
 	elif absf(velocity.x) > 10.0:
 		anim = "walk"
 
-	if $mouv.current_animation != anim:
+	if anim_voulue != anim:
+		anim_voulue = anim
 		$mouv.play(anim)
 
 

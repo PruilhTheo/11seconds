@@ -9,6 +9,7 @@
 [ext_resource type="Shader" uid="uid://owopqbqrm225" path="res://shaders/mono.gdshader" id="7_hp4bs"]
 [ext_resource type="Texture2D" uid="uid://n7kutw2siax" path="res://art/fleche.png" id="8_2fvbb"]
 [ext_resource type="Texture2D" uid="uid://gpee4veb602m" path="res://art/watch.png" id="8_g2vtq"]
+[ext_resource type="Texture2D" uid="uid://cykaeu7baxavr" path="res://art/dash.png" id="8_ml7e8"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4v7s"]
 radius = 18.0
@@ -157,6 +158,22 @@ tracks/0/keys = {
 "values": [0, 1, 2]
 }
 
+[sub_resource type="Animation" id="Animation_v4iqv"]
+resource_name = "jump"
+length = 0.19999999999999998
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("layerPlayer/Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.13333334),
+"transitions": PackedFloat32Array(0.7845839, 1, 1),
+"update": 1,
+"values": [9, 0, 6]
+}
+
 [sub_resource type="Animation" id="Animation_ihjo1"]
 resource_name = "walk"
 length = 0.4
@@ -180,6 +197,7 @@ _data = {
 &"dash": SubResource("Animation_g2vtq"),
 &"fall": SubResource("Animation_2fvbb"),
 &"idle": SubResource("Animation_ml7e8"),
+&"jump": SubResource("Animation_v4iqv"),
 &"walk": SubResource("Animation_ihjo1")
 }
 
@@ -266,6 +284,80 @@ _data = {
 &"shoot": SubResource("Animation_34jf3")
 }
 
+[sub_resource type="Animation" id="Animation_bup7g"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("wat/watchfull:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_4ja17"]
+resource_name = "click"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("wat/watchfull:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.3),
+"transitions": PackedFloat32Array(0.39229208, 2.639016, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 24.505), Vector2(0, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_v4iqv"]
+_data = {
+&"RESET": SubResource("Animation_bup7g"),
+&"click": SubResource("Animation_4ja17")
+}
+
+[sub_resource type="Animation" id="Animation_iuf2t"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/dash:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(417, 43)]
+}
+
+[sub_resource type="Animation" id="Animation_42h83"]
+resource_name = "new_animation"
+length = 0.19999999999999998
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("CanvasLayer/dash:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(0.29730183, 1, 1),
+"update": 0,
+"values": [Vector2(417, 43), Vector2(417, 63), Vector2(417, 43)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_iuf2t"]
+_data = {
+&"RESET": SubResource("Animation_iuf2t"),
+&"new_animation": SubResource("Animation_42h83")
+}
+
 [node name="Player" type="CharacterBody2D" unique_id=95631268 groups=["player"]]
 script = ExtResource("1_hjaqi")
 bullet_scene = ExtResource("2_ct4mp")
@@ -278,7 +370,7 @@ follow_viewport_enabled = true
 texture_filter = 1
 scale = Vector2(0.775, 0.775)
 texture = ExtResource("3_s4jxa")
-hframes = 9
+hframes = 10
 
 [node name="ancre" type="Node2D" parent="layerPlayer" unique_id=2133713866]
 
@@ -321,7 +413,7 @@ anchors_preset = 0
 offset_left = 34.000004
 offset_top = -40.000004
 offset_right = 74.0
-rotation = -0.035074674
+rotation = 0.014496505
 
 [node name="truc" type="ColorRect" parent="CanvasLayer/Control" unique_id=157910672]
 layout_mode = 0
@@ -350,6 +442,12 @@ scale = Vector2(1.5, 1.5)
 texture = ExtResource("6_oh5ij")
 hframes = 7
 
+[node name="dash" type="Sprite2D" parent="CanvasLayer" unique_id=2076024038]
+texture_filter = 1
+position = Vector2(417, 43)
+texture = ExtResource("8_ml7e8")
+hframes = 2
+
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1978918619]
 visible = false
 material = SubResource("ShaderMaterial_oh5ij")
@@ -366,12 +464,19 @@ texture_filter = 1
 position = Vector2(124, 120)
 scale = Vector2(1.5, 1.5)
 texture = ExtResource("8_g2vtq")
+hframes = 12
 
 [node name="tige" type="Sprite2D" parent="wat/watchfull" unique_id=1300060971]
 texture_filter = 1
-position = Vector2(123.00001, 120)
+position = Vector2(123, 120)
 scale = Vector2(1.3, 1.3)
 texture = ExtResource("8_2fvbb")
 
 [node name="barl" type="AnimationPlayer" parent="." unique_id=75591587]
 libraries/ = SubResource("AnimationLibrary_u7b46")
+
+[node name="click" type="AnimationPlayer" parent="." unique_id=722668579]
+libraries/ = SubResource("AnimationLibrary_v4iqv")
+
+[node name="dashan" type="AnimationPlayer" parent="." unique_id=1176996952]
+libraries/ = SubResource("AnimationLibrary_iuf2t")

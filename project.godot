@@ -34,6 +34,7 @@ enabled=PackedStringArray()
 
 enemie=""
 player=""
+way=""
 
 [input]
 
