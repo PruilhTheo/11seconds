@@ -1,9 +1,10 @@
+CanvasLayer
 Sprite2D
+Control
 Node2D
 ColorRect
 TextureRect
 PointLight2D
-CanvasLayer
 CanvasGroup
 AnimationPlayer
 Parallax2D
@@ -11,4 +12,3 @@ Timer
 TileMapLayer
 CollisionShape2D
 Area2D
-CharacterBody2D

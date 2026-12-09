@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://yrw1inogrcru"]
+
+[ext_resource type="Texture2D" uid="uid://dck4pmxn7ulg5" path="res://art/maison1.png" id="1_7tshp"]
+
+[node name="maison1" type="Sprite2D" unique_id=825051009]
+texture_filter = 1
+texture = ExtResource("1_7tshp")

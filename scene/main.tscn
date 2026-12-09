@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://dsvsq7tmkdqhw" path="res://art/fond2.png" id="2_0ha60"]
 [ext_resource type="Texture2D" uid="uid://wqshw5u6kkis" path="res://art/fond1.png" id="2_brvut"]
 [ext_resource type="PackedScene" uid="uid://bgvm0euxvmvlc" path="res://scene/player.tscn" id="2_v0l8b"]
+[ext_resource type="PackedScene" uid="uid://yrw1inogrcru" path="res://scene/maison_1.tscn" id="4_4j5ol"]
 [ext_resource type="Texture2D" uid="uid://biya2c2luvdve" path="res://art/sheet.png" id="5_4j5ol"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0ha60"]
@@ -91,6 +92,9 @@ repeat_size = Vector2(1000, 0)
 [node name="Sprite2D" type="Sprite2D" parent="f1" unique_id=1065766147]
 texture_filter = 1
 texture = ExtResource("2_brvut")
+
+[node name="maison1" parent="." unique_id=825051009 instance=ExtResource("4_4j5ol")]
+position = Vector2(1924, 50)
 
 [node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=1726727565]
 texture_filter = 1

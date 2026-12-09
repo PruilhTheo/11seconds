@@ -315,7 +315,16 @@ one_shot = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1577141477]
 
-[node name="truc" type="ColorRect" parent="CanvasLayer" unique_id=157910672]
+[node name="Control" type="Control" parent="CanvasLayer" unique_id=1488413480]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 34.000004
+offset_top = -40.000004
+offset_right = 74.0
+rotation = -0.035074674
+
+[node name="truc" type="ColorRect" parent="CanvasLayer/Control" unique_id=157910672]
+layout_mode = 0
 offset_left = -524.0
 offset_top = -245.0
 offset_right = -484.0
@@ -324,7 +333,8 @@ rotation = -0.29190952
 scale = Vector2(29.164516, 14.422783)
 color = Color(0.5237116, 0.34626663, 0.19014245, 1)
 
-[node name="truc2" type="ColorRect" parent="CanvasLayer" unique_id=608485576]
+[node name="truc2" type="ColorRect" parent="CanvasLayer/Control" unique_id=608485576]
+layout_mode = 0
 offset_left = -295.0
 offset_top = 258.0
 offset_right = -255.0
@@ -340,25 +350,28 @@ scale = Vector2(1.5, 1.5)
 texture = ExtResource("6_oh5ij")
 hframes = 7
 
-[node name="watchfull" type="Node2D" parent="CanvasLayer" unique_id=1266286567]
-
-[node name="watch" type="Sprite2D" parent="CanvasLayer/watchfull" unique_id=1947399601]
-texture_filter = 1
-position = Vector2(124, 120)
-scale = Vector2(1.5, 1.5)
-texture = ExtResource("8_g2vtq")
-
-[node name="tige" type="Sprite2D" parent="CanvasLayer/watchfull" unique_id=1300060971]
-texture_filter = 1
-position = Vector2(123.00001, 120)
-scale = Vector2(1.3, 1.3)
-texture = ExtResource("8_2fvbb")
-
 [node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=1978918619]
 visible = false
 material = SubResource("ShaderMaterial_oh5ij")
 offset_right = 1239.0
 offset_bottom = 671.0
+
+[node name="wat" type="CanvasLayer" parent="." unique_id=1283845887]
+layer = 3
+
+[node name="watchfull" type="Node2D" parent="wat" unique_id=1266286567]
+
+[node name="watch" type="Sprite2D" parent="wat/watchfull" unique_id=1947399601]
+texture_filter = 1
+position = Vector2(124, 120)
+scale = Vector2(1.5, 1.5)
+texture = ExtResource("8_g2vtq")
+
+[node name="tige" type="Sprite2D" parent="wat/watchfull" unique_id=1300060971]
+texture_filter = 1
+position = Vector2(123.00001, 120)
+scale = Vector2(1.3, 1.3)
+texture = ExtResource("8_2fvbb")
 
 [node name="barl" type="AnimationPlayer" parent="." unique_id=75591587]
 libraries/ = SubResource("AnimationLibrary_u7b46")
