@@ -76,7 +76,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_yif31"]
 resource_name = "jump"
-length = 0.19999999999999998
+length = 0.2
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -92,7 +92,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_35tcy"]
 resource_name = "walk"
-length = 0.39999999999999997
+length = 0.4
 loop_mode = 1
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -121,7 +121,7 @@ length = 0.001
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("ancre/cut:rotation")
+tracks/0/path = NodePath("ancre/flip/cut:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -133,7 +133,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("ancre/cut:position")
+tracks/1/path = NodePath("ancre/flip/cut:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -145,11 +145,11 @@ tracks/1/keys = {
 
 [sub_resource type="Animation" id="Animation_gdyuq"]
 resource_name = "slash"
-length = 0.39999999999999997
+length = 0.4
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
-tracks/0/path = NodePath("ancre/cut:rotation")
+tracks/0/path = NodePath("ancre/flip/cut:rotation")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
@@ -161,7 +161,7 @@ tracks/0/keys = {
 tracks/1/type = "value"
 tracks/1/imported = false
 tracks/1/enabled = true
-tracks/1/path = NodePath("ancre/cut:position")
+tracks/1/path = NodePath("ancre/flip/cut:position")
 tracks/1/interp = 1
 tracks/1/loop_wrap = true
 tracks/1/keys = {
@@ -194,7 +194,9 @@ shape = SubResource("CapsuleShape2D_mvhsq")
 
 [node name="ancre" type="Node2D" parent="." unique_id=1618408525]
 
-[node name="cut" type="Sprite2D" parent="ancre" unique_id=476007743]
+[node name="flip" type="Node2D" parent="ancre" unique_id=1345725106]
+
+[node name="cut" type="Sprite2D" parent="ancre/flip" unique_id=476007743]
 texture_filter = 1
 material = SubResource("ShaderMaterial_hu6qm")
 position = Vector2(26, 5)

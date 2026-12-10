@@ -1,14 +1,4 @@
-res://scene/bullet_gunner.tscn
-res://shaders/mono.gdshader
-res://shaders/outline.gdshader
-res://scene/bullet_sniper.tscn
-res://scene/sniper.tscn
-res://scene/main.tscn
-res://scene/gunner.tscn
-res://scene/player.tscn
-res://script/bullet_player.gd
 res://scene/slasher.tscn
+res://shaders/outline.gdshader
+res://shaders/mono.gdshader
 res://script/slasher.gd
-res://script/gunner.gd
-res://scene/bullet_player.tscn
-res://script/sniper.gd
