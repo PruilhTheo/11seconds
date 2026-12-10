@@ -1,37 +1,204 @@
 [gd_scene format=3 uid="uid://dcw4q0ordrv7v"]
 
 [ext_resource type="Script" uid="uid://bhf41ycdduhjc" path="res://script/slasher.gd" id="1_mvhsq"]
-[ext_resource type="Texture2D" uid="uid://cwa272mhcimfa" path="res://icon.svg" id="1_xpk8b"]
+[ext_resource type="Shader" uid="uid://cosmdeakmxbv4" path="res://shaders/outline.gdshader" id="2_hu6qm"]
+[ext_resource type="Texture2D" uid="uid://kcs8hixp512w" path="res://art/slash-Sheet.png" id="2_ndjnk"]
+[ext_resource type="Texture2D" uid="uid://d0saggweabihw" path="res://art/cut.png" id="4_hu6qm"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ndjnk"]
+shader = ExtResource("2_hu6qm")
+shader_parameter/line_color = Color(1, 0.3882353, 0.32156864, 1)
+shader_parameter/line_thickness = 4.00000019
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_mvhsq"]
-radius = 28.0
-height = 76.0
+radius = 17.0
+height = 80.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_hu6qm"]
+shader = ExtResource("2_hu6qm")
+shader_parameter/line_color = Color(1, 0.3882353, 0.32156864, 1)
+shader_parameter/line_thickness = 2.000000095
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_xpk8b"]
 radius = 830.0024
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_mvhsq"]
-radius = 89.822044
+radius = 77.00649
+
+[sub_resource type="Animation" id="Animation_ad6n1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_o4lmj"]
+resource_name = "fall"
+length = 0.1
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [6]
+}
+
+[sub_resource type="Animation" id="Animation_hu6qm"]
+resource_name = "idle"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.36666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+
+[sub_resource type="Animation" id="Animation_yif31"]
+resource_name = "jump"
+length = 0.19999999999999998
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.16666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [7, 0, 6]
+}
+
+[sub_resource type="Animation" id="Animation_35tcy"]
+resource_name = "walk"
+length = 0.39999999999999997
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 3, 4, 5]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ad6n1"]
+_data = {
+&"RESET": SubResource("Animation_ad6n1"),
+&"fall": SubResource("Animation_o4lmj"),
+&"idle": SubResource("Animation_hu6qm"),
+&"jump": SubResource("Animation_yif31"),
+&"walk": SubResource("Animation_35tcy")
+}
+
+[sub_resource type="Animation" id="Animation_gypyq"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ancre/cut:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ancre/cut:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(26, 5)]
+}
+
+[sub_resource type="Animation" id="Animation_gdyuq"]
+resource_name = "slash"
+length = 0.39999999999999997
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ancre/cut:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.33333334, 0.4),
+"transitions": PackedFloat32Array(2.5491219, 1, 1.8025011, 1, 3.3635848, 2.5491219),
+"update": 0,
+"values": [0.0, -1.1868238, -1.8867009, 0.8342674, 1.8971729, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ancre/cut:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3, 0.33333334, 0.4),
+"transitions": PackedFloat32Array(2.5491219, 1, 1.8025011, 1, 3.3635848, 2.5491219),
+"update": 0,
+"values": [Vector2(26, 5), Vector2(24, -20.000002), Vector2(15, -34), Vector2(39.855, 1), Vector2(26, 18.999998), Vector2(26, 5)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7i2hf"]
+_data = {
+&"RESET": SubResource("Animation_gypyq"),
+&"slash": SubResource("Animation_gdyuq")
+}
 
 [node name="slasher" type="CharacterBody2D" unique_id=1523544757 groups=["enemie"]]
 script = ExtResource("1_mvhsq")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1069047934]
-modulate = Color(0.15820678, 0.17440887, 0.17440887, 1)
+texture_filter = 1
+material = SubResource("ShaderMaterial_ndjnk")
 position = Vector2(1.1920929e-06, -0.5000005)
-scale = Vector2(0.43749997, 0.60156256)
-texture = ExtResource("1_xpk8b")
+scale = Vector2(0.775, 0.775)
+texture = ExtResource("2_ndjnk")
+hframes = 8
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1577390819]
+position = Vector2(0, 4)
 shape = SubResource("CapsuleShape2D_mvhsq")
 
 [node name="ancre" type="Node2D" parent="." unique_id=1618408525]
 
 [node name="cut" type="Sprite2D" parent="ancre" unique_id=476007743]
-position = Vector2(36.99999, 1)
-rotation = 1.8901916
-scale = Vector2(0.38476563, 0.140625)
-texture = ExtResource("1_xpk8b")
+texture_filter = 1
+material = SubResource("ShaderMaterial_hu6qm")
+position = Vector2(26, 5)
+texture = ExtResource("4_hu6qm")
 
 [node name="detect" type="Area2D" parent="." unique_id=54374565]
 
@@ -44,6 +211,12 @@ debug_color = Color(0, 0.6, 0.69803923, 0.23137255)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="attack" unique_id=781435009]
 shape = SubResource("CircleShape2D_mvhsq")
 debug_color = Color(0, 0.6, 0.69803923, 0.19215687)
+
+[node name="mouv" type="AnimationPlayer" parent="." unique_id=313539611]
+libraries/ = SubResource("AnimationLibrary_ad6n1")
+
+[node name="slash" type="AnimationPlayer" parent="." unique_id=2132792722]
+libraries/ = SubResource("AnimationLibrary_7i2hf")
 
 [connection signal="body_entered" from="detect" to="." method="_on_detect_body_entered"]
 [connection signal="body_exited" from="detect" to="." method="_on_detect_body_exited"]

@@ -1,20 +1,24 @@
 [gd_scene format=3 uid="uid://c40d2jna5rbrw"]
 
-[ext_resource type="Texture2D" uid="uid://cwa272mhcimfa" path="res://icon.svg" id="1_1l8hb"]
 [ext_resource type="Script" uid="uid://duhmaegu03l5n" path="res://script/bullet_gunner.gd" id="1_ylou5"]
+[ext_resource type="Shader" uid="uid://cosmdeakmxbv4" path="res://shaders/outline.gdshader" id="2_c5psn"]
+[ext_resource type="Texture2D" uid="uid://0ud3m5i3uf05" path="res://art/bullet.png" id="2_ylou5"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_ylou5"]
+shader = ExtResource("2_c5psn")
+shader_parameter/line_color = Color(1, 0.3882353, 0.32156864, 1)
+shader_parameter/line_thickness = 3.0000001425
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_ylou5"]
-radius = 13.0
-height = 54.0
+height = 34.0
 
 [node name="bullet_gunner" type="Node2D" unique_id=1735559680]
 script = ExtResource("1_ylou5")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1527232667]
-position = Vector2(-0.50000095, -0.9999981)
-rotation = 1.5707964
-scale = Vector2(0.225, 0.41)
-texture = ExtResource("1_1l8hb")
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=2147240456]
+texture_filter = 1
+material = SubResource("ShaderMaterial_ylou5")
+texture = ExtResource("2_ylou5")
 
 [node name="detect" type="Area2D" parent="." unique_id=101385446]
 

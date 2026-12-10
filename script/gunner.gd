@@ -70,7 +70,7 @@ func _physics_process(delta: float) -> void:
 func shoot():
 	var bullet = bullet_scene.instantiate()
 	get_parent().add_child(bullet)
-	bullet.global_position = $ancre/sniper.global_position
+	bullet.global_position = $ancre/sniper/tip.global_position
 	bullet.rotation = $ancre.global_rotation
 	bullet.direction = Vector2.RIGHT.rotated($ancre.global_rotation)
 	bullet.shooter = self

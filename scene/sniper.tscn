@@ -1,41 +1,218 @@
 [gd_scene format=3 uid="uid://dk1kby5r55svv"]
 
 [ext_resource type="Script" uid="uid://cyiha1j3ydmmv" path="res://script/sniper.gd" id="1_q3dxk"]
-[ext_resource type="Texture2D" uid="uid://cwa272mhcimfa" path="res://icon.svg" id="1_snucy"]
 [ext_resource type="PackedScene" uid="uid://ccxc6wh2w50qs" path="res://scene/bullet_sniper.tscn" id="2_xsqry"]
+[ext_resource type="Shader" uid="uid://cosmdeakmxbv4" path="res://shaders/outline.gdshader" id="3_km2mb"]
+[ext_resource type="Texture2D" uid="uid://ci8e1seqmxh5d" path="res://art/sheet-snip.png" id="3_srjqa"]
+[ext_resource type="Texture2D" uid="uid://b3w7xn6mutyks" path="res://art/snipedemerde.png" id="4_srjqa"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_srjqa"]
+shader = ExtResource("3_km2mb")
+shader_parameter/line_color = Color(1, 0.3882353, 0.32156864, 1)
+shader_parameter/line_thickness = 3.0000001425
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4v7s"]
-radius = 28.0
-height = 76.0
+radius = 17.0
+height = 78.0
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_km2mb"]
+shader = ExtResource("3_km2mb")
+shader_parameter/line_color = Color(1, 0.3882353, 0.32156864, 1)
+shader_parameter/line_thickness = 2.000000095
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_g4v7s"]
-radius = 2021.9943
+radius = 1782.3055
+
+[sub_resource type="Animation" id="Animation_ad6n1"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_o4lmj"]
+resource_name = "fall"
+length = 0.1
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [6]
+}
+
+[sub_resource type="Animation" id="Animation_hu6qm"]
+resource_name = "idle"
+length = 0.6
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.36666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [0, 1, 2]
+}
+
+[sub_resource type="Animation" id="Animation_yif31"]
+resource_name = "jump"
+length = 0.19999999999999998
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.16666667),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [7, 0, 6]
+}
+
+[sub_resource type="Animation" id="Animation_35tcy"]
+resource_name = "walk"
+length = 0.39999999999999997
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 3, 4, 5]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_km2mb"]
+_data = {
+&"RESET": SubResource("Animation_ad6n1"),
+&"fall": SubResource("Animation_o4lmj"),
+&"idle": SubResource("Animation_hu6qm"),
+&"jump": SubResource("Animation_yif31"),
+&"walk": SubResource("Animation_35tcy")
+}
+
+[sub_resource type="Animation" id="Animation_bt0tb"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ancre/sniper:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ancre/sniper:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(47.000008, 2)]
+}
+
+[sub_resource type="Animation" id="Animation_atgv0"]
+resource_name = "shoot"
+length = 0.5
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ancre/sniper:rotation")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.13333334, 0.5),
+"transitions": PackedFloat32Array(0.36602148, 1.0717734, 1),
+"update": 0,
+"values": [0.0, -1.0367255, 0.0]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ancre/sniper:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.13333334, 0.5),
+"transitions": PackedFloat32Array(0.732043, 1.0717734, 1),
+"update": 0,
+"values": [Vector2(47.000008, 2), Vector2(25.000004, -31), Vector2(47.000008, 2)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_7dkta"]
+_data = {
+&"RESET": SubResource("Animation_bt0tb"),
+&"shoot": SubResource("Animation_atgv0")
+}
 
 [node name="sniper" type="CharacterBody2D" unique_id=1567444799 groups=["enemie"]]
 script = ExtResource("1_q3dxk")
 bullet_scene = ExtResource("2_xsqry")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1565549009]
-modulate = Color(1, 0, 1, 1)
+texture_filter = 1
+material = SubResource("ShaderMaterial_srjqa")
 position = Vector2(1.1920929e-06, -0.5000005)
-scale = Vector2(0.43749997, 0.60156256)
-texture = ExtResource("1_snucy")
+scale = Vector2(0.775, 0.775)
+texture = ExtResource("3_srjqa")
+hframes = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1384560295]
+position = Vector2(-1, 8)
 shape = SubResource("CapsuleShape2D_g4v7s")
 
 [node name="ancre" type="Node2D" parent="." unique_id=387605416]
 
 [node name="sniper" type="Sprite2D" parent="ancre" unique_id=758985625]
-position = Vector2(96, 1)
-scale = Vector2(0.92578125, 0.140625)
-texture = ExtResource("1_snucy")
+texture_filter = 1
+material = SubResource("ShaderMaterial_km2mb")
+position = Vector2(47.000008, 2)
+scale = Vector2(1.1, 1.1)
+texture = ExtResource("4_srjqa")
+
+[node name="tip" type="Node2D" parent="ancre/sniper" unique_id=483268948]
 
 [node name="detect" type="Area2D" parent="." unique_id=2049406339]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="detect" unique_id=1215067353]
 shape = SubResource("CircleShape2D_g4v7s")
 debug_color = Color(0, 0.6, 0.69803923, 0.12941177)
+
+[node name="mouv" type="AnimationPlayer" parent="." unique_id=951846840]
+libraries/ = SubResource("AnimationLibrary_km2mb")
+
+[node name="shoot" type="AnimationPlayer" parent="." unique_id=1727772732]
+libraries/ = SubResource("AnimationLibrary_7dkta")
 
 [connection signal="body_entered" from="detect" to="." method="_on_detect_body_entered"]
 [connection signal="body_exited" from="detect" to="." method="_on_detect_body_exited"]

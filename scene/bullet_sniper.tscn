@@ -1,24 +1,31 @@
 [gd_scene format=3 uid="uid://ccxc6wh2w50qs"]
 
 [ext_resource type="Script" uid="uid://ccsg1lodcddwl" path="res://script/bullet_sniper.gd" id="1_r1iq7"]
-[ext_resource type="Texture2D" uid="uid://cwa272mhcimfa" path="res://icon.svg" id="2_74c72"]
+[ext_resource type="Shader" uid="uid://cosmdeakmxbv4" path="res://shaders/outline.gdshader" id="2_74c72"]
+[ext_resource type="Texture2D" uid="uid://d0blmvlp3u5ob" path="res://art/bullet_snipe.png" id="2_r1iq7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_n7ly3"]
+shader = ExtResource("2_74c72")
+shader_parameter/line_color = Color(1, 0.3882353, 0.32156864, 1)
+shader_parameter/line_thickness = 3.0000001425
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_g4v7s"]
-radius = 13.0
-height = 76.0
+radius = 8.0
+height = 52.0
 
 [node name="bullet_sniper" type="Node2D" unique_id=1649575756]
 script = ExtResource("1_r1iq7")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=128359592]
+texture_filter = 1
+material = SubResource("ShaderMaterial_n7ly3")
 position = Vector2(-0.50000095, -0.9999981)
-rotation = 1.5707964
-scale = Vector2(0.225, 0.615)
-texture = ExtResource("2_74c72")
+texture = ExtResource("2_r1iq7")
 
 [node name="detect" type="Area2D" parent="." unique_id=1962105535]
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="detect" unique_id=1689492667]
+position = Vector2(3, -1)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_g4v7s")
 

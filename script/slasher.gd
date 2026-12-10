@@ -2,7 +2,7 @@ extends CharacterBody2D
 
 const SPEED = 450.0
 const ACCEL = 5.0
-const JUMP_VELOCITY = -700.0
+const JUMP_VELOCITY = -600.0
 const WINDUP_TIME = 0.3
 const COOLDOWN_TIME = 1.0
 
@@ -124,6 +124,7 @@ func _on_detect_body_exited(body: Node2D) -> void:
 
 func _on_attack_body_entered(body: Node2D) -> void:
 	if body == player:
+		$slash.play("slash")
 		attack = true
 
 func _on_attack_body_exited(body: Node2D) -> void:

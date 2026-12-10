@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://k4pj16xpvu6x"]
+
+[sub_resource type="Curve" id="Curve_8sotm"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="GDScript" id="GDScript_b4dar"]
+script/source = "extends Line2D
+
+var queue : Array
+var maxLenght = 10
+
+func _process(delta: float) -> void:
+	var pos = global_position
+	
+	queue.push_front(pos)
+	
+	if queue.size() > maxLenght:
+		queue.pop_back()
+		
+	clear_points()
+	
+	for points in queue:
+		add_point(points)
+"
+
+[node name="Trail" type="Line2D" unique_id=467387187]
+width_curve = SubResource("Curve_8sotm")
+default_color = Color(0.70007116, 0.68916804, 0, 1)
+script = SubResource("GDScript_b4dar")

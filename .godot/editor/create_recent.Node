@@ -1,14 +1,14 @@
 AnimationPlayer
+Node2D
+Line2D
 Sprite2D
 CollisionShape2D
 StaticBody2D
 CanvasLayer
 Control
-Node2D
 ColorRect
 TextureRect
 PointLight2D
 CanvasGroup
 Parallax2D
 Timer
-TileMapLayer
