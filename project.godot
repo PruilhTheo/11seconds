@@ -22,7 +22,7 @@ Global="*uid://ca5t8ir0cwwn7"
 
 [display]
 
-window/size/mode=2
+window/size/mode=4
 window/size/resizable=false
 window/stretch/mode="canvas_items"
 

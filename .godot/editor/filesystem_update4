@@ -1,7 +1,4 @@
-res://scene/main.tscn
+res://scene/sniper.tscn
 res://shaders/outline.gdshader
 res://shaders/mono.gdshader
-res://scene/gunner.tscn
-res://script/gunner.gd
-res://scene/sniper.tscn
 res://script/sniper.gd

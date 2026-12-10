@@ -48,18 +48,22 @@ func _physics_process(delta: float) -> void:
 	# Line of sight calculee une seule fois par frame
 	var voit := detect and has_line_of_sight()
 	$ancre/flip/scope.visible = voit
-	
-	if detect == true and has_line_of_sight():
-		timer -= delta
 
 	if not afterShoot:
 		ancre.look_at(player.global_position)
 		$ancre/flip/scope.color = "red"
-		if timer <= 0 and voit:
-			shoot()
-			afterShoot = true
-			timer = AFTER_SHOOT_TIME
+		if voit:
+			timer -= delta
+			if timer <= 0:
+				shoot()
+				afterShoot = true
+				timer = AFTER_SHOOT_TIME
+		else:
+			# Perd la vue 
+			timer = AIM_TIME
 	else:
+		# Cooldown apres le tir 
+		timer -= delta
 		if timer <= 0:
 			afterShoot = false
 			timer = AIM_TIME
