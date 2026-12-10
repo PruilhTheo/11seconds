@@ -1,3 +1,4 @@
+ColorRect
 Node2D
 AnimationPlayer
 Line2D
@@ -6,7 +7,6 @@ CollisionShape2D
 StaticBody2D
 CanvasLayer
 Control
-ColorRect
 TextureRect
 PointLight2D
 CanvasGroup

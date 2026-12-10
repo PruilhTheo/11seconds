@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://ek01523nqafu" path="res://scene/maison_2.tscn" id="6_b5f6u"]
 [ext_resource type="PackedScene" uid="uid://tvukakqchga2" path="res://scene/plaque.tscn" id="7_tqoya"]
 [ext_resource type="PackedScene" uid="uid://duu3wclrfni86" path="res://scene/plaque_2.tscn" id="8_k65ib"]
-[ext_resource type="PackedScene" uid="uid://dcw4q0ordrv7v" path="res://scene/slasher.tscn" id="11_k65ib"]
+[ext_resource type="PackedScene" uid="uid://dk1kby5r55svv" path="res://scene/sniper.tscn" id="11_k65ib"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_0ha60"]
 texture = ExtResource("5_4j5ol")
@@ -130,5 +130,5 @@ tile_set = SubResource("TileSet_of57s")
 [node name="Player" parent="." unique_id=95631268 instance=ExtResource("2_v0l8b")]
 position = Vector2(52, 274)
 
-[node name="slasher" parent="." unique_id=1523544757 instance=ExtResource("11_k65ib")]
-position = Vector2(879, 342)
+[node name="sniper" parent="." unique_id=1567444799 instance=ExtResource("11_k65ib")]
+position = Vector2(1163, 225)

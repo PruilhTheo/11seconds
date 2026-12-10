@@ -1,5 +1,5 @@
 78098b89c88a74ebe8c20117b8754620
-::res://::1796916142
+::res://::1796918418
 export_presets.cfg::TextFile::-1::1796546252::0::1::::<><><>0<>0<><>::
 icon.svg::CompressedTexture2D::6318693868621721754::1796546252::1796546252::1::::<><><>0<>0<>3bd428fbf9a5af415de804b05d15799e<>res://.godot/imported/icon.svg-218a8f2b3041327d8a5756f3a245f83b.ctex::
 ::res://art/::1796911701
@@ -31,7 +31,7 @@ snipedemerde.png::CompressedTexture2D::4399109364440877790::1796911209::17969112
 sun.png::CompressedTexture2D::8731342166168762977::1796838243::1796838245::1::::<><><>0<>0<>638f0f49865792c7edc061337a626c38<>res://.godot/imported/sun.png-cc857535278006012f4beb78e61eb214.ctex::
 watch.png::CompressedTexture2D::452350295088149582::1796839386::1796839388::1::::<><><>0<>0<>a1efcabb034f2ea5ef8909e0512d9d3c<>res://.godot/imported/watch.png-d9b3d062b40eed2ec7b5892c5684a675.ctex::
 ::res://exports/::1796546253
-::res://scene/::1796916059
+::res://scene/::1796916551
 bullet_gunner.tscn::PackedScene::6860158136987735940::1796909953::0::1::::<><><>0<>0<><>::uid://duhmaegu03l5n::::res://script/bullet_gunner.gd<>uid://cosmdeakmxbv4::::res://shaders/outline.gdshader<>uid://0ud3m5i3uf05::::res://art/bullet.png
 bullet_player.tscn::PackedScene::7859780709045451020::1796909922::0::1::::<><><>0<>0<><>::uid://0d5cvdlwhqr1::::res://script/bullet_player.gd<>uid://cosmdeakmxbv4::::res://shaders/outline.gdshader<>uid://0ud3m5i3uf05::::res://art/bullet.png
 bullet_sniper.tscn::PackedScene::4960877704186924934::1796909945::0::1::::<><><>0<>0<><>::uid://ccsg1lodcddwl::::res://script/bullet_sniper.gd<>uid://cosmdeakmxbv4::::res://shaders/outline.gdshader<>uid://d0blmvlp3u5ob::::res://art/bullet_snipe.png
@@ -43,10 +43,10 @@ maison_2.tscn::PackedScene::302965126253833038::1796847651::0::1::::<><><>0<>0<>
 plaque.tscn::PackedScene::1378172175930214539::1796848627::0::1::::<><><>0<>0<><>::uid://cf7ort5dsgw20::::res://art/plaque.png
 plaque_2.tscn::PackedScene::8606065965003669177::1796849230::0::1::::<><><>0<>0<><>::uid://b1cofxncjqf34::::res://art/plaque2.png
 player.tscn::PackedScene::2851679169180433628::1796909862::0::1::::<><><>0<>0<><>::uid://b8nblrhb48iv2::::res://script/player.gd<>uid://dj8lo7t1sxolg::::res://scene/bullet_player.tscn<>uid://3e60bg3igek0::::res://script/camera_2d.gd<>uid://bwupdeaqf4fb1::::res://art/cboy-Sheet.png<>uid://cosmdeakmxbv4::::res://shaders/outline.gdshader<>uid://m7lh75bg4q1t::::res://art/guntemp-Sheet.png<>uid://cdtm34tufcebx::::res://art/barel.png<>uid://owopqbqrm225::::res://shaders/mono.gdshader<>uid://n7kutw2siax::::res://art/fleche.png<>uid://gpee4veb602m::::res://art/watch.png<>uid://cykaeu7baxavr::::res://art/dash.png
-slasher.tscn::PackedScene::7346846749925508993::1796916059::0::1::::<><><>0<>0<><>::uid://bhf41ycdduhjc::::res://script/slasher.gd<>uid://cosmdeakmxbv4::::res://shaders/outline.gdshader<>uid://kcs8hixp512w::::res://art/slash-Sheet.png<>uid://d0saggweabihw::::res://art/cut.png
+slasher.tscn::PackedScene::7346846749925508993::1796916551::0::1::::<><><>0<>0<><>::uid://bhf41ycdduhjc::::res://script/slasher.gd<>uid://cosmdeakmxbv4::::res://shaders/outline.gdshader<>uid://kcs8hixp512w::::res://art/slash-Sheet.png<>uid://d0saggweabihw::::res://art/cut.png
 sniper.tscn::PackedScene::7915434572504979607::1796911975::0::1::::<><><>0<>0<><>::uid://cyiha1j3ydmmv::::res://script/sniper.gd<>uid://ccxc6wh2w50qs::::res://scene/bullet_sniper.tscn<>uid://cosmdeakmxbv4::::res://shaders/outline.gdshader<>uid://ci8e1seqmxh5d::::res://art/sheet-snip.png<>uid://b3w7xn6mutyks::::res://art/snipedemerde.png
 trail.tscn::PackedScene::762683632846648381::1796887666::0::1::::<><><>0<>0<><>::
-::res://script/::1796916102
+::res://script/::1796916471
 bullet_gunner.gd::GDScript::8578218392337025061::1796839509::0::1::::<>Node2D<><>0<>0<><>::
 bullet_player.gd::GDScript::1762740413738042196::1796906448::0::1::::<>Node2D<><>0<>0<><>::
 bullet_sniper.gd::GDScript::4950789186356683419::1796839622::0::1::::<>Node2D<><>0<>0<><>::
@@ -56,8 +56,8 @@ global.gd::GDScript::4835985701657344866::1796765727::0::1::::<>Node<><>0<>0<><>
 gunner.gd::GDScript::4672438696878127266::1796908421::0::1::::<>CharacterBody2D<><>0<>0<><>::
 main.gd::GDScript::5563064399987799650::1796671491::0::1::::<>Node2D<><>0<>0<><>::
 player.gd::GDScript::4729570699072746685::1796854286::0::1::::<>CharacterBody2D<><>0<>0<><>::
-slasher.gd::GDScript::2889872965152503424::1796916102::0::1::::<>CharacterBody2D<><>0<>0<><>::
+slasher.gd::GDScript::2889872965152503424::1796916471::0::1::::<>CharacterBody2D<><>0<>0<><>::
 sniper.gd::GDScript::6474315036495562421::1796911576::0::1::::<>CharacterBody2D<><>0<>0<><>::
-::res://shaders/::1796915944
-mono.gdshader::Shader::1028937788997667408::1796915944::0::1::::<><><>0<>0<><>::
-outline.gdshader::Shader::5793378149751340451::1796915944::0::1::::<><><>0<>0<><>::
+::res://shaders/::1796916174
+mono.gdshader::Shader::1028937788997667408::1796916174::0::1::::<><><>0<>0<><>::
+outline.gdshader::Shader::5793378149751340451::1796916174::0::1::::<><><>0<>0<><>::
