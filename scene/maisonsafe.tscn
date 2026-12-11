@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://dtgpfog1nyfqe"]
+
+[ext_resource type="Texture2D" uid="uid://06xlcl85p7il" path="res://art/maisonsafe.png" id="1_3lpu0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_g4v7s"]
+size = Vector2(376.6667, 30)
+
+[node name="maison1" type="Sprite2D" unique_id=825051009]
+texture_filter = 1
+scale = Vector2(0.9, 0.9)
+texture = ExtResource("1_3lpu0")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=605395890 groups=["way"]]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1321834443]
+position = Vector2(20.55556, -55.000008)
+shape = SubResource("RectangleShape2D_g4v7s")
+one_way_collision = true

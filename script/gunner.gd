@@ -44,6 +44,11 @@ func _physics_process(delta: float) -> void:
 	record_state()
 
 	if not alive:
+		if not is_on_floor():
+			velocity += get_gravity() * delta
+		velocity.x = lerpf(velocity.x, 0.0, 1.0 - exp(-ACCEL * delta))
+		move_and_slide()
+		update_animation()
 		return
 
 	if not is_on_floor():
@@ -97,18 +102,23 @@ func take_damage():
 
 func set_alive(value: bool):
 	alive = value
-	visible = value
+	$ancre/flip/sniper.visible = value
 	$CollisionShape2D.set_deferred("disabled", not value)
+	if not value:
+		$mouv.stop()
+		$Sprite2D.frame = 8
 
 
-# Animation du corps
 func update_animation() -> void:
 	update_flip()
-
+	
+	if not alive:
+		return
+	
 	var anim := "idle"
 	if not is_on_floor():
 		anim = "jump" if velocity.y < 0.0 else "fall"
-	elif absf(velocity.x) > 10.0:
+	elif absf(velocity.x) > 10.0 and alive:
 		anim = "walk"
 
 	if anim_voulue != anim:

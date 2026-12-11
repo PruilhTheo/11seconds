@@ -9,6 +9,7 @@ var shoot_en_cours = false
 
 const AIM_TIME = 1.0
 const AFTER_SHOOT_TIME = 1.5
+const ACCEL = 5.0
 var timer = AIM_TIME
 
 var history: Array = []
@@ -24,7 +25,6 @@ func _ready() -> void:
 	$mouv.play("idle")
 
 func _physics_process(delta: float) -> void:
-	# Les données pour remonté le temp
 	if player.rewinding:
 		was_rewinding = true
 		compute_rewind()
@@ -41,11 +41,11 @@ func _physics_process(delta: float) -> void:
 	record_state()
 
 	if not alive:
+		velocity.x = lerpf(velocity.x, 0.0, 1.0 - exp(-ACCEL * delta))
+		move_and_slide()
 		return
-	
-	
 
-	# Line of sight calculee une seule fois par frame
+	# Line of sight
 	var voit := detect and has_line_of_sight()
 	$ancre/flip/scope.visible = voit
 
@@ -62,23 +62,23 @@ func _physics_process(delta: float) -> void:
 			# Perd la vue 
 			timer = AIM_TIME
 	else:
-		# Cooldown apres le tir 
+		# Cooldown tir 
 		timer -= delta
 		if timer <= 0:
 			afterShoot = false
 			timer = AIM_TIME
-	
+
 	update_flip()
 	move_and_slide()
 
-# Tire snipe
+# Tire
 func shoot():
 	$ancre/flip/scope.color = "white"
 	await get_tree().create_timer(0.3).timeout
-	$shoot.play("shoot")
-	# Mort ou rewind pendant le delai : pas de balle
+
 	if not alive or player.rewinding:
 		return
+	$shoot.play("shoot")
 	var bullet = bullet_scene.instantiate()
 	get_parent().add_child(bullet)
 	bullet.global_position = $ancre/flip/sniper/tip.global_position
@@ -88,21 +88,28 @@ func shoot():
 	bullet.max_history = player.max_history()
 
 
-# Flip selon le cote ou l'arme pointe
 func update_flip() -> void:
 	var vise_gauche := cos(ancre.rotation) < 0.0
 	sprite.flip_h = vise_gauche
 	flip.scale.y = -1 if vise_gauche else 1
 
 
-# Reçoit les dégâts des balles du joueur
 func take_damage():
 	set_alive(false)
 
 func set_alive(value: bool):
 	alive = value
-	visible = value
 	$CollisionShape2D.set_deferred("disabled", not value)
+	if value:
+		$ancre/flip/sniper.visible = true
+		if not $mouv.is_playing():
+			$mouv.play("idle")
+	else:
+		$mouv.stop()
+		$shoot.stop()
+		$ancre/flip/sniper.visible = false
+		$ancre/flip/scope.visible = false
+		sprite.frame = 3
 
 
 # Enregistre l'état de l'ennemi à chaque frame
@@ -117,6 +124,8 @@ func record_state():
 		shoot_pos = $shoot.current_animation_position
 
 	history.append({
+		"pos": global_position,
+		"vel": velocity,
 		"aim": ancre.rotation,
 		"timer": timer,
 		"after_shoot": afterShoot,
@@ -131,6 +140,8 @@ func compute_rewind() -> void:
 		return
 	var s = history.pop_back()
 	$ancre/flip/scope.visible = false
+	global_position = s.pos
+	velocity = s.vel
 	ancre.rotation = s.aim
 	timer = s.timer
 	afterShoot = s.after_shoot

@@ -2,6 +2,12 @@
 
 [ext_resource type="Texture2D" uid="uid://glgk1ueaojwq" path="res://art/cursor.png" id="1_37uh6"]
 [ext_resource type="Script" uid="uid://ck6pg2uw5vsmv" path="res://script/cursor.gd" id="1_hi8l7"]
+[ext_resource type="Shader" uid="uid://cosmdeakmxbv4" path="res://shaders/outline.gdshader" id="1_j7pa7"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_k65ib"]
+shader = ExtResource("1_j7pa7")
+shader_parameter/line_color = Color(0.89411765, 0.89411765, 0.89411765, 1)
+shader_parameter/line_thickness = 1.0
 
 [node name="cursor" type="CanvasLayer" unique_id=1915902614]
 layer = 10
@@ -9,6 +15,7 @@ layer = 10
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=552027401]
 z_index = 7
 texture_filter = 1
+material = SubResource("ShaderMaterial_k65ib")
 scale = Vector2(3, 3)
 texture = ExtResource("1_37uh6")
 script = ExtResource("1_hi8l7")

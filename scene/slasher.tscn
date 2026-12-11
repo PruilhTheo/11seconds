@@ -39,6 +39,46 @@ tracks/0/keys = {
 "update": 1,
 "values": [0]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_7i2hf"]
+resource_name = "die"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.2),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [8]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(),
+"transitions": PackedFloat32Array(),
+"update": 0,
+"values": []
+}
 
 [sub_resource type="Animation" id="Animation_o4lmj"]
 resource_name = "fall"
@@ -110,6 +150,7 @@ tracks/0/keys = {
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ad6n1"]
 _data = {
 &"RESET": SubResource("Animation_ad6n1"),
+&"die": SubResource("Animation_7i2hf"),
 &"fall": SubResource("Animation_o4lmj"),
 &"idle": SubResource("Animation_hu6qm"),
 &"jump": SubResource("Animation_yif31"),
@@ -183,10 +224,10 @@ script = ExtResource("1_mvhsq")
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1069047934]
 texture_filter = 1
 material = SubResource("ShaderMaterial_ndjnk")
-position = Vector2(1.1920929e-06, -0.5000005)
+position = Vector2(1.1368684e-13, -5.9999995)
 scale = Vector2(0.775, 0.775)
 texture = ExtResource("2_ndjnk")
-hframes = 8
+hframes = 9
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1577390819]
 position = Vector2(0, 4)

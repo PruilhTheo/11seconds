@@ -185,7 +185,7 @@ material = SubResource("ShaderMaterial_srjqa")
 position = Vector2(1.1920929e-06, -0.5000005)
 scale = Vector2(0.775, 0.775)
 texture = ExtResource("3_srjqa")
-hframes = 3
+hframes = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1384560295]
 position = Vector2(-1, 8)

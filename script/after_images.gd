@@ -3,15 +3,14 @@ extends Node2D
 @export var caraSprite : Sprite2D
 @export var frequency = 0.08
 @export var imageDuration = 0.2
-@export var duration = 0.3
 
 @onready var timer = $Timer
 
-func start():
+func start(time):
 	add_after_image()
 	timer.wait_time = frequency
 	timer.start()
-	await get_tree().create_timer(duration).timeout
+	await get_tree().create_timer(time).timeout
 	stop()
 
 func stop():

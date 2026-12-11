@@ -423,6 +423,7 @@ wait_time = 0.12
 one_shot = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1577141477]
+visible = false
 
 [node name="Control" type="Control" parent="CanvasLayer" unique_id=1488413480]
 layout_mode = 3
@@ -473,6 +474,7 @@ offset_bottom = 671.0
 
 [node name="wat" type="CanvasLayer" parent="." unique_id=1283845887]
 layer = 3
+visible = false
 
 [node name="watchfull" type="Node2D" parent="wat" unique_id=1266286567]
 

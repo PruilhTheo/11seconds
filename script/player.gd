@@ -116,7 +116,7 @@ func _physics_process(delta):
 		# Lancer un dash
 		if Input.is_action_just_pressed("dash") and peutDash == true:
 			$dashan.play("new_animation")
-			afterImage.start()
+			afterImage.start(.3)
 			$CanvasLayer/dash.frame = 1
 			peutDash = false
 			dash_timer = DASH_DURATION
@@ -344,6 +344,7 @@ func rewind() -> void:
 		rewinds_left -= 1
 		rewind_frames_left = int(REWIND_TIME * Engine.physics_ticks_per_second)
 		rewinding = true
+		afterImage.start(1)
 		
 		index = mini(index + 1, listTige.size() - 1)
 		var tween := create_tween()
