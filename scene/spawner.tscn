@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://dk4rdy2gtk7da"]
+
+[ext_resource type="Script" uid="uid://dqr0axcv0wo2o" path="res://spawner.gd" id="1_keuh2"]
+[ext_resource type="PackedScene" uid="uid://dcw4q0ordrv7v" path="res://scene/slasher.tscn" id="2_f524y"]
+[ext_resource type="PackedScene" uid="uid://co52oykwkhr1n" path="res://scene/gunner.tscn" id="3_2ub0e"]
+[ext_resource type="PackedScene" uid="uid://dk1kby5r55svv" path="res://scene/sniper.tscn" id="4_ldcs6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_keuh2"]
+size = Vector2(20, 1067)
+
+[node name="spawner" type="Node2D" unique_id=1648589553]
+script = ExtResource("1_keuh2")
+slasher = ExtResource("2_f524y")
+gunner = ExtResource("3_2ub0e")
+sniper = ExtResource("4_ldcs6")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1269284332]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=985764240]
+position = Vector2(0, -0.5)
+shape = SubResource("RectangleShape2D_keuh2")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

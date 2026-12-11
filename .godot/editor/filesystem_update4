@@ -1,3 +1,10 @@
 res://scene/tuto.tscn
 res://shaders/outline.gdshader
 res://shaders/mono.gdshader
+res://scene/lv_1.tscn
+res://scene/main.tscn
+res://scene/lv1.tscn
+res://scene/player.tscn
+res://scene/spawner.tscn
+res://spawner.gd
+res://scene/lv2.tscn

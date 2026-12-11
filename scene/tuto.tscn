@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://bgvm0euxvmvlc" path="res://scene/player.tscn" id="5_qi88r"]
 [ext_resource type="PackedScene" uid="uid://dcw4q0ordrv7v" path="res://scene/slasher.tscn" id="7_e1ie6"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ejnnn"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_qi88r"]
 texture = ExtResource("4_qcibp")
 texture_region_size = Vector2i(100, 100)
 0:0/0 = 0
@@ -65,7 +65,7 @@ texture_region_size = Vector2i(100, 100)
 [sub_resource type="TileSet" id="TileSet_b8bmy"]
 tile_size = Vector2i(100, 100)
 physics_layer_0/collision_layer = 1
-sources/0 = SubResource("TileSetAtlasSource_ejnnn")
+sources/0 = SubResource("TileSetAtlasSource_qi88r")
 
 [node name="tuto" type="Node2D" unique_id=1308350903]
 
@@ -234,7 +234,7 @@ tile_map_data = PackedByteArray("AAAAAAQAAAAAAAAAAAABAAQAAAAAAAAAAAACAAQAAAABAAA
 tile_set = SubResource("TileSet_b8bmy")
 
 [node name="Player" parent="." unique_id=95631268 instance=ExtResource("5_qi88r")]
-position = Vector2(52, 274)
+position = Vector2(50, 353)
 
 [node name="slasher" parent="." unique_id=1523544757 instance=ExtResource("7_e1ie6")]
 position = Vector2(4391, 443)
