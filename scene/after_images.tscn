@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://b0kbcch3dp1a7"]
+
+[ext_resource type="Script" uid="uid://oejpevciyv8d" path="res://script/after_images.gd" id="1_k37jo"]
+
+[node name="AfterImages" type="Node2D" unique_id=1920593664]
+script = ExtResource("1_k37jo")
+
+[node name="Timer" type="Timer" parent="." unique_id=153459885]
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

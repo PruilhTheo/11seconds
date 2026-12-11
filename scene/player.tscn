@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bwupdeaqf4fb1" path="res://art/cboy-Sheet.png" id="3_s4jxa"]
 [ext_resource type="Shader" uid="uid://cosmdeakmxbv4" path="res://shaders/outline.gdshader" id="4_ihjo1"]
 [ext_resource type="Texture2D" uid="uid://m7lh75bg4q1t" path="res://art/guntemp-Sheet.png" id="5_s4jxa"]
+[ext_resource type="PackedScene" uid="uid://b0kbcch3dp1a7" path="res://scene/after_images.tscn" id="6_dk1vr"]
 [ext_resource type="Texture2D" uid="uid://cdtm34tufcebx" path="res://art/barel.png" id="6_oh5ij"]
 [ext_resource type="Shader" uid="uid://owopqbqrm225" path="res://shaders/mono.gdshader" id="7_hp4bs"]
 [ext_resource type="Texture2D" uid="uid://n7kutw2siax" path="res://art/fleche.png" id="8_2fvbb"]
@@ -376,6 +377,9 @@ bullet_scene = ExtResource("2_ct4mp")
 [node name="layerPlayer" type="CanvasLayer" parent="." unique_id=1460317259]
 layer = 2
 follow_viewport_enabled = true
+
+[node name="AfterImages" parent="layerPlayer" unique_id=1920593664 node_paths=PackedStringArray("caraSprite") instance=ExtResource("6_dk1vr")]
+caraSprite = NodePath("../Sprite2D")
 
 [node name="Sprite2D" type="Sprite2D" parent="layerPlayer" unique_id=2066421594]
 texture_filter = 1

@@ -1,4 +1,7 @@
-res://scene/sniper.tscn
+res://scene/main.tscn
 res://shaders/outline.gdshader
 res://shaders/mono.gdshader
-res://script/sniper.gd
+res://scene/player.tscn
+res://script/after_images.gd
+res://scene/after_images.tscn
+res://script/player.gd

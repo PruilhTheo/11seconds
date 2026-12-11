@@ -31,6 +31,8 @@ var dash_timer = 0.0
 var dash_direction = Vector2.ZERO
 var facing = 1
 
+@onready var afterImage: Node2D = $layerPlayer/AfterImages
+
 # ---------- Tir ----------
 @export var bullet_scene: PackedScene
 const TIR_COOLDOWN = 0.2
@@ -51,6 +53,7 @@ var rewind_frames_left = 0
 var replay_duration: float = 11.0
 var rewinding: bool = false
 var history: Array = []
+
 
 
 var listTige = [0.0, 32.0, 62.5, 95.0, 129.5, 162.0, 197.5, 232.5, 263.5, 298.5, 330.0, 360.0]
@@ -113,6 +116,7 @@ func _physics_process(delta):
 		# Lancer un dash
 		if Input.is_action_just_pressed("dash") and peutDash == true:
 			$dashan.play("new_animation")
+			afterImage.start()
 			$CanvasLayer/dash.frame = 1
 			peutDash = false
 			dash_timer = DASH_DURATION
