@@ -107,6 +107,9 @@ func set_alive(value: bool):
 	if not value:
 		$mouv.stop()
 		$Sprite2D.frame = 8
+		await get_tree().create_timer(5).timeout
+		queue_free()
+	
 
 
 func update_animation() -> void:

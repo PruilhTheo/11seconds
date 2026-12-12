@@ -12,3 +12,7 @@ func _on_area_2d_body_entered(body: Node2D) -> void:
 				var instance = slasher.instantiate()
 				add_child(instance)
 				instance.global_position = enfant.global_position
+			if enfant is Node2D and enfant.name.begins_with("sgunner"):
+				var instance = gunner.instantiate()
+				add_child(instance)
+				instance.global_position = enfant.global_position
