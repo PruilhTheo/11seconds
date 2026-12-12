@@ -15,7 +15,7 @@
 [ext_resource type="PackedScene" uid="uid://dtgpfog1nyfqe" path="res://scene/maisonsafe.tscn" id="13_458hf"]
 [ext_resource type="PackedScene" uid="uid://duu3wclrfni86" path="res://scene/plaque_2.tscn" id="14_1p2qi"]
 
-[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6wuqq"]
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_458hf"]
 texture = ExtResource("4_mlt8q")
 texture_region_size = Vector2i(100, 100)
 0:0/0 = 0
@@ -166,7 +166,7 @@ physics_layer_0/collision_layer = 1
 terrain_set_0/mode = 0
 terrain_set_0/terrain_0/name = "Terrain 0"
 terrain_set_0/terrain_0/color = Color(0.23283648, 0.556747, 1.92523e-07, 1)
-sources/0 = SubResource("TileSetAtlasSource_6wuqq")
+sources/0 = SubResource("TileSetAtlasSource_458hf")
 
 [node name="lv3" type="Node2D" unique_id=232515439]
 

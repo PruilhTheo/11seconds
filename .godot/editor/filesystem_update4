@@ -1,10 +1,7 @@
-res://scene/lv1.tscn
+res://scene/lv3.tscn
 res://shaders/outline.gdshader
 res://shaders/mono.gdshader
-res://scene/lv3.tscn
+res://scene/lv4.tscn
+res://scene/cinematic.tscn
 res://scene/player.tscn
-res://scene/bullet_gunner.tscn
-res://scene/bullet_sniper.tscn
-res://script/sniper.gd
-res://script/gunner.gd
-res://scene/slasher.tscn
+res://script/bullet_player.gd
