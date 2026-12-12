@@ -198,6 +198,10 @@ func has_line_of_sight() -> bool:
 		if result.collider is Node and result.collider.is_in_group("way"):
 			exclude.append(result.rid)
 			continue
+			
+		if result.collider.is_in_group("enemie"):
+			exclude.append(result.rid)
+			continue
 
 		# Autre chose
 		return false

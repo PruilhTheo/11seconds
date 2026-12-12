@@ -3,7 +3,7 @@ extends CharacterBody2D
 const SPEED = 200.0
 const ACCEL = 5.0
 const JUMP_VELOCITY = -600.0
-const SHOOT_INTERVAL = 1
+const SHOOT_INTERVAL = 1.3
 
 var cour = false
 var peur = false
